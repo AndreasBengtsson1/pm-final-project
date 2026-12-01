@@ -16,7 +16,7 @@ RouteLogic must make critical fleet tasks fast and dependable for drivers and di
 
 ## Persona
 
-**Role:** Frontline delivery driver working a multi-stop route, coordinating with a fleet dispatcher.
+**Role:** Frontline delivery driver working with a Android route, coordinating with a fleet dispatcher.
 
 **Goal:** Complete assigned stops efficiently, record delivery outcomes, and respond to route or delivery changes without losing time or information.
 
