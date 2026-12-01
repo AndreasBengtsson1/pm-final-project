@@ -2,12 +2,22 @@
 
 ## Responses
 - **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
-- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** It risks losing shares to the leaner alternatives out in the market, the longer it goes on - and the more work around are performed, the less value they will be able to provide to there existing customers as well.
-- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** Any expedited urgent action which is hidden within the complexity of RouteLogic. Likely inputting specific data such as routes and contact information into spreadsheets as it ultimately involves less steps and easily let's them deviate when things does not go as expected (which the workflows does not support)
-- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must solve declining frontline adoption and enterprise renewal risk by helping coordinators resolve urgent fleet issues without RouteLogic’s complexity slowing them down.
-- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** For frontline fleet coordinators, Velocity makes urgent fleet issues faster and easier to resolve by putting essential actions front and center - launch now to reverse declining adoption and keep customers from shifting daily operations to competitors.
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:**
+  Frontline teams may continue moving daily operations to paper, calls, messaging apps, and other workarounds—or shift to leaner competitors. As those workarounds grow, RouteLogic risks losing frontline adoption, reducing the value it provides to existing customers, and jeopardizing enterprise renewals.
+  
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:**
+  When routes change, connectivity drops, or a delivery issue needs urgent attention, drivers and dispatchers may use calls or messaging apps to coordinate, paper or screenshots to preserve route information, and manual workarounds when RouteLogic is slow, difficult to navigate, or does not reflect local conditions.
+  
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:**
+  RouteLogic must make critical fleet tasks fast and dependable for drivers and dispatchers, or frontline teams will keep moving daily operations to workarounds and customers may move to leaner alternatives.
+  
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:**
+  For frontline fleet teams, Velocity makes essential actions easier to find and urgent issues faster to resolve. Launching now is important because cumbersome workflows and reliability gaps are already driving workarounds, weakening adoption, and putting customer renewals at risk.
 
 ## Cold-read your own hook
-- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** Given it threatens the market position, and that the advised way forward seems very actionable I would say so yes.
-- **Is the moment of misery a systemic problem or just an edge case?:** Systemic problem
-- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** Yes
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:**
+  Given it threatens the market position, and that the advised way forward seems very actionable I would say so yes.
+- **Is the moment of misery a systemic problem or just an edge case?:**
+  Systemic problem
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:**
+  Yes
