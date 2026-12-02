@@ -23,17 +23,17 @@ The 14.6-minute Compliance Check time and 48% funnel completion are coordinator 
 
 - **Role:** Frontline coordinator responsible for compliance checks.
 - **Goal:** Complete required compliance records quickly and accurately before or during route operations.
-- **Friction / moment of misery:** Compliance Checks take 14.6 minutes against a 3-minute benchmark, and workflow completion falls from 71% at route assignment to 48% at compliance checks. Coordinators lose time repeatedly finding, entering, correcting, or validating required information.
+- **Friction / moment of misery:** Reported snapshots show compliance checks taking 14.6 minutes against a 3-minute benchmark, with completion falling from 71% at route assignment to 48% at compliance checks. Confirm coordinator-only roles and event definitions before treating these as pilot baselines. Coordinators lose time repeatedly finding, entering, correcting, or validating required information.
 - **Primary success metric:** Median elapsed time from starting to successfully submitting a compliance check.
-- **Proposed target:** Reduce from a validated coordinator-only baseline of 14.6 minutes to 7.3 minutes or less — at least 50% improvement.
-- **Supporting behavior metric:** Improve the compliance-check funnel completion rate from the documented 48% baseline after defining and validating the event.
+- **Proposed target:** If the 14.6-minute snapshot is confirmed as the coordinator-only baseline, reduce median completion time to 7.3 minutes or less — at least 50% improvement.
+- **Supporting behavior metric:** Improve the compliance-check funnel completion rate from the reported 48% snapshot after validating the coordinator cohort, event definition, and baseline.
 - **Supporting experience metric:** Improve Coordinator Compliance CSAT from 2.8/5 after establishing a consistent baseline.
 - **Quality guardrails:**
   - Compliance-record completeness must not decline.
   - Manager Compliance CSAT must remain at or above 3.9/5.
   - Compliance-check funnel completion must not regress.
 - **Decision window:** Run a comparable baseline and 4-week pilot across three representative accounts. Treat baselines as role-specific and validate event definitions before calculating targets.
-- **Coordinator hypothesis:** If RouteLogic pre-fills reliable known values and presents coordinators with only the required checks in one validated flow, coordinators can reduce median completion time from 14.6 minutes to 7.3 minutes or less while keeping records complete and managers confident.
+- **Coordinator hypothesis:** If RouteLogic pre-fills reliable known values and presents coordinators with only the required checks in one validated flow, coordinators can reduce median completion time by at least 50% (to 7.3 minutes or less if the 14.6-minute snapshot is validated) while keeping records complete and managers confident.
 
 ## Measurement caveats
 

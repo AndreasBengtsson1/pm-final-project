@@ -1,86 +1,85 @@
 # RouteLogic Velocity — Future-State Driver Journey
 
 **RouteLogic initiative:** Velocity  
-**How it changes the operating model:** Strip out legacy noise and replace WhatsApp, screenshots, and paper manifests with one dependable route-and-workflow experience.
+**How it changes the operating model:** Reduce legacy workflow friction and make RouteLogic a more dependable place to manage route and stop work. This is a future-state concept, not a claim about current capability or a delivery commitment.
 
 ## Primary persona
 
-**Frontline delivery driver** running 40+ stops per shift on an Android mobile device.
+**Frontline delivery driver** working from a mobile device in variable connectivity and route conditions.
 
 ## Strategy — Strip and accelerate
 
-Surface the 5% daily workflow and fix core reliability so RouteLogic beats manual habits on speed.
+Make frequent driver tasks easier to find and complete, while treating reliability as a necessary foundation for operational continuity.
 
 ## Value proposition
 
-One-handed, offline-resilient execution for drivers while keeping enterprise reporting intact for buyers.
+For frontline fleet teams, Velocity makes essential actions easier to find and urgent issues faster to resolve.
 
 ## Four-stage journey
 
 | Stage | User action and benefit | Internal state | Pain point addressed | Manual workaround replaced |
 |---|---|---|---|---|
-| **1. Shift Start — Depot Launch** | **Tap pinned Start Route once → Full 40-stop manifest caches offline automatically.** | **Calm and prepared:** trusts the phone will hold the entire route through dead zones. | Surfaces Start Route from buried menus and prevents blank offline stop lists. | Printing paper backup manifests for 5 of 7 drivers and screenshotting every morning stop on depot Wi-Fi. |
-| **2. En Route — Live Reroutes** | **Accept instant push reroute in one tap → Route updates with saved dock overrides.** | **Focused and synced:** stays eyes-on-road without checking chat threads between stops. | Eliminates 8–15 minute leg reassignments and discoveries of closed roads or dead-loading docks. | Running a WhatsApp group as the real system and mentally overriding broken dock directions. |
-| **3. Dropstep — One-Handed Proof** | **Tap Mark Delivered and snap POD → Instant receipt confirms while photo retries in the background.** | **Confident and fast:** finishes doorstep handoff one-handed in seconds, even in rain. | Replaces 3-screen confirmation clicks and stops -35% silent POD photo-upload failures. | Texting dispatchers from the doorstep in the rain and retaking failed POD photos three times. |
-| **4. Shift Close — Verified Handoff** | **Finish final stop or crash-safe app → Dispatch board and enterprise reports update live.** | **Relieved and done:** clocks out on time with zero end-of-day reconciliation calls. | Stops mid-route Android crashes past 40 stops and 20–60 minute dispatch-board lag. | 20-minute phone calls to reconstruct lost stops and stale dispatch boards that threaten renewals. |
+| **1. Prepare — Start with a ready route** | **Open the route and review all stops, even when connectivity is weak.** | **Confident:** ready to begin without a paper or screenshot backup. | Blank offline stop lists and reliance on backup manifests. | Paper manifests or screenshots used to preserve route information. |
+| **2. Navigate — Adapt without side channels** | **Follow assignments and adjust for closures or known access constraints.** | **In control:** trusts the route while retaining room for real-world judgment. | Delayed route changes, stale assignments, and recommendations that miss local constraints. | Calls or messages to dispatch and manual route overrides. |
+| **3. Complete — Record the stop in one flow** | **Complete delivery, capture proof, and see clear upload confirmation.** | **Assured:** knows the stop and evidence were recorded without repeated attempts. | A multi-screen delivery flow, buried controls, and silent photo-upload failures. | Texting dispatch or retrying uncertain photo uploads. |
+| **4. Resolve — Handle exceptions in-product** | **Report failed deliveries and confirm updated stop status for dispatch.** | **Supported:** can resolve exceptions without reconstructing the story by phone. | Hard-to-find exception reporting, lagging status visibility, and dispatch calls or texts. | Calls or messages to report exceptions and confirm status. |
 
 ## Stage details
 
-### 1. Shift Start — Depot Launch
+### 1. Prepare — Start with a ready route
 
-**User action and benefit:** Tap the pinned **Start Route** control once. The full 40-stop manifest caches offline automatically.
+**User action and benefit:** Open the route and review all stops, even when connectivity is weak.
 
-**Internal state:** Calm and prepared — trusts the phone will hold the entire route through dead zones.
+**Internal state:** Confident — ready to begin without a paper or screenshot backup.
 
-**Pain point addressed:** Surfaces route start from buried menus and prevents blank offline stop lists.
+**Pain point addressed:** Blank offline stop lists and reliance on backup manifests.
 
-**Manual workaround replaced:** Printing paper backup manifests for five of seven drivers and screenshotting every morning stop on depot Wi-Fi.
+**Manual workaround replaced:** Paper manifests or screenshots used to preserve route information.
 
-**Fixes:** BU6-207B and UXR-11.
+**Future-state requirement:** Preserve route access when connectivity is weak.
 
-### 2. En Route — Live Reroutes
+### 2. Navigate — Adapt without side channels
 
-**User action and benefit:** Accept an instant push reroute in one tap. RouteLogic updates the route with saved dock overrides.
+**User action and benefit:** Follow assignments and adjust for closures or known access constraints.
 
-**Internal state:** Focused and synced — stays eyes-on-road without checking chat threads between stops.
+**Internal state:** In control — trusts the route while retaining room for real-world judgment.
 
-**Pain point addressed:** Eliminates 8–15 minute leg reassignments and rechecking closed roads and loading docks.
+**Pain point addressed:** Delayed route changes, stale assignments, and recommendations that miss local constraints.
 
-**Manual workaround replaced:** Running a WhatsApp group as the real system and mentally overriding broken dock directions.
+**Manual workaround replaced:** Calls or messages to dispatch and manual route overrides.
 
-**Fixes:** BUG-2044, BUG-2068, UXR-02, and UXR-05.
+**Future-state requirement:** Keep driver and dispatch views aligned and preserve local context.
 
-### 3. Dropstep — One-Handed Proof
+### 3. Complete — Record the stop in one flow
 
-**User action and benefit:** Tap **Mark Delivered** and snap a POD. An instant receipt confirms delivery while the photo retries in the background.
+**User action and benefit:** Complete delivery, capture proof, and see clear upload confirmation.
 
-**Internal state:** Confident and fast — finishes the doorstep handoff one-handed in seconds, even in rain.
+**Internal state:** Assured — knows the stop and evidence were recorded without repeated attempts.
 
-**Pain point addressed:** Replaces three-screen confirmation clicks and stops silent POD photo-upload failures.
+**Pain point addressed:** A multi-screen delivery flow, buried controls, and silent photo-upload failures.
 
-**Manual workaround replaced:** Texting dispatchers from the doorstep in the rain and retaking failed POD photos three times.
+**Manual workaround replaced:** Texting dispatch or retrying uncertain photo uploads.
 
-**Fixes:** BUG-2055, BUG-2061, UXR-07.
+**Future-state requirement:** Make core actions easier to find and show whether proof is saved, syncing, or synced.
 
-### 4. Shift Close — Verified Handoff
+### 4. Resolve — Handle exceptions in-product
 
-**User action and benefit:** Finish the final stop or complete a crash-safe exit. The dispatch board and enterprise reports update live.
+**User action and benefit:** Report failed deliveries and confirm updated stop status for dispatch.
 
-**Internal state:** Relieved and done — clocks out on time with zero end-of-day reconciliation calls.
+**Internal state:** Supported — can resolve exceptions without reconstructing the story by phone.
 
-**Pain point addressed:** Stops mid-route Android crashes past 40 stops and 20–60 minute dispatch-board lag.
+**Pain point addressed:** Hard-to-find exception reporting, lagging status visibility, and dispatch calls or texts.
 
-**Manual workaround replaced:** Twenty-minute phone calls to reconstruct lost stops and stale dispatch boards that threaten renewals.
+**Manual workaround replaced:** Calls or messages to report exceptions and confirm status.
 
-**Fixes:** BUG-2031, BUG-2072, UXR-03, UXR-09, and UXR-10.
+**Future-state requirement:** Make exceptions visible in-product and synchronize status with dispatch.
 
 ## Competitive advantages
 
-1. **Zero double-entry:** Live dispatch updates replace lagging screenshots and WhatsApp re-keying.  
-   RouteLogic provides live, editable orders in the iOS app and enterprise exports. WhatsApp texts and paper lists require manual re-keying and lag.
+1. **One trusted operational record:** Route, stop, and proof status stay together instead of being split across paper, screenshots, calls, and messages.
 
-2. **Offline resilience past 40 stops:** Zero-drop GPS proof and crash-safe operation keep the 5% workflow reliable in dead zones and tunnels.  
-   Drivers lose a route or proof in disconnected conditions and see silent upload failures. RouteLogic keeps route state local and retries uploads in the background.
+2. **Less effort during every stop:** Easier-to-find core actions and clear recovery states reduce repeated taps, retries, and dispatch calls.
 
-3. **Frontline speed and buyer depth:** Drivers complete the 5% daily workflow with one hand while managers keep the operational view.  
-   Drivers spend 20+ minutes a day with the deep admin reporting while buyers see neither control nor leaner delivery. RouteLogic gives drivers the fast path and buyers the audit trail.
+3. **Dependable field conditions:** Offline access, crash recovery, and queued uploads can reduce manual reconstruction and uncertainty.
+
+These are intended future-state advantages, not claims about existing RouteLogic capabilities.

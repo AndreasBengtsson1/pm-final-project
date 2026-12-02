@@ -80,3 +80,5 @@ The research identifies these issues as important to durable trust. They should 
 Velocity's stated promise focuses on the speed and discoverability of essential actions. The supplied evidence also reports crashes, offline failures, upload failures, delayed sync, and route-fit gaps. Do not represent those reliability outcomes as guaranteed Velocity benefits unless they are explicitly included in the initiative's scope.
 
 Localization appeared in an earlier draft of the problem hook, but was not evidenced in the interview notes or bug reports supplied for this synthesis; it is therefore excluded from this map pending validation.
+
+The driver-focused Velocity strategy is the broader product context, not a claim that every roadmap item serves drivers. The Module 4 roadmap also evaluates a distinct coordinator compliance opportunity and selects the One-Click Compliance Checklist for its focused PRD and pilot.
