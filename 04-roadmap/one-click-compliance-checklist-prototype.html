@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15304b">
+  <link rel="icon" href="data:,">
+  <title>One-Click Compliance Checklist | RouteLogic</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3b;
+      --muted: #627586;
+      --line: #d7e1e8;
+      --paper: #fff;
+      --canvas: #f2f6f8;
+      --navy: #15304b;
+      --blue: #176b87;
+      --blue-soft: #e9f4f7;
+      --green: #23734d;
+      --green-soft: #eaf5ee;
+      --amber: #805500;
+      --amber-soft: #fff5dd;
+      --red: #a33131;
+      --red-soft: #fff0ef;
+      --shadow: 0 14px 40px #19344a12;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 15px; line-height: 1.5; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: var(--navy); color: white; }
+    .topbar-inner, main { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #78b6c8; border-radius: 10px; color: #b6e4ed; font-size: 17px; }
+    .demo-label { color: #d5e5ec; font-size: 12px; }
+    main { padding: 34px 0 54px; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 5px 0 4px; color: var(--navy); font-size: clamp(26px, 4vw, 36px); letter-spacing: -.035em; line-height: 1.15; }
+    .intro p { max-width: 660px; margin: 8px 0 0; color: var(--muted); }
+    .assignment { min-width: 195px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+    .assignment span, .assignment strong { display: block; }
+    .assignment span { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .assignment strong { margin-top: 3px; color: var(--navy); font-size: 15px; }
+    .notice { margin: 0 0 16px; padding: 12px 15px; border: 1px solid #b7d7e0; border-radius: 10px; background: var(--blue-soft); color: #164b5c; }
+    .notice[hidden] { display: none; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: var(--shadow); }
+    .form-panel { padding: 23px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 19px; }
+    h2 { margin: 0; color: var(--navy); font-size: 18px; letter-spacing: -.015em; }
+    .subheading { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .status-badge { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .status-badge[data-state="draft"] { background: var(--amber-soft); color: var(--amber); }
+    .status-badge[data-state="submitted"], .status-badge[data-state="sync-failed"] { background: var(--blue-soft); color: var(--blue); }
+    .status-badge[data-state="synced"] { background: var(--green-soft); color: var(--green); }
+    .draft-note { margin: -8px 0 18px; color: var(--muted); font-size: 12px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { width: 100%; margin-bottom: 13px; padding: 0; color: var(--navy); font-size: 14px; font-weight: 800; }
+    .section-rule { margin: 22px 0; border: 0; border-top: 1px solid var(--line); }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { min-width: 0; }
+    .field label, .field-label { display: block; margin-bottom: 5px; color: #294254; font-size: 12px; font-weight: 750; }
+    .required { color: var(--red); }
+    .field input[type="text"], .field input[type="number"] { width: 100%; min-height: 43px; padding: 9px 11px; border: 1px solid #b9c9d4; border-radius: 8px; background: white; color: var(--ink); }
+    .field input:focus-visible, .check-row input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #72c6dd; outline-offset: 2px; }
+    .field input[aria-invalid="true"] { border-color: var(--red); background: #fffafa; }
+    .field-help, .field-error { display: block; margin-top: 5px; font-size: 11px; }
+    .field-help { color: var(--muted); }
+    .field-error { min-height: 16px; color: var(--red); }
+    .checks { display: grid; gap: 9px; }
+    .check-row { display: flex; align-items: start; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fbfdfe; }
+    .check-row:has(input[aria-invalid="true"]) { border-color: #df9b97; background: #fffafa; }
+    .check-row input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); }
+    .check-copy { display: block; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .check-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 23px; }
+    .primary-button, .secondary-button { min-height: 43px; padding: 9px 15px; border: 1px solid transparent; border-radius: 8px; font-weight: 800; }
+    .primary-button { background: var(--blue); color: white; }
+    .primary-button:hover:not(:disabled) { background: #10566e; }
+    .secondary-button { border-color: var(--line); background: white; color: var(--navy); }
+    .secondary-button:hover:not(:disabled) { background: #f4f8fa; }
+    button:disabled, input:disabled { cursor: not-allowed; opacity: .66; }
+    .error-summary { margin-top: 14px; padding: 11px 13px; border: 1px solid #e6aaa6; border-radius: 8px; background: var(--red-soft); color: #7f2626; font-size: 13px; }
+    .error-summary[hidden] { display: none; }
+    .side-panel { padding: 20px; }
+    .side-panel h2 { font-size: 16px; }
+    .progress-copy { display: flex; justify-content: space-between; gap: 12px; margin: 19px 0 7px; color: var(--muted); font-size: 12px; }
+    .progress-copy strong { color: var(--navy); }
+    progress { width: 100%; height: 9px; overflow: hidden; border: 0; border-radius: 99px; background: #e5edf1; accent-color: var(--blue); }
+    progress::-webkit-progress-bar { border-radius: 99px; background: #e5edf1; }
+    progress::-webkit-progress-value { border-radius: 99px; background: var(--blue); }
+    progress::-moz-progress-bar { border-radius: 99px; background: var(--blue); }
+    .side-copy { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .trust-box { margin-top: 18px; padding: 12px; border-radius: 9px; background: #f2f7f9; color: #3c5668; font-size: 12px; }
+    .trust-box strong { display: block; margin-bottom: 3px; color: var(--navy); }
+    .prototype-tools { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .prototype-tools summary { color: var(--blue); cursor: pointer; font-size: 12px; font-weight: 800; }
+    .prototype-tools p { margin: 9px 0; color: var(--muted); font-size: 11px; }
+    .tool-actions { display: grid; gap: 8px; }
+    .tool-actions button { min-height: 36px; padding: 7px 9px; text-align: left; font-size: 11px; }
+    .telemetry { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: #f9fbfc; }
+    .telemetry summary { padding: 11px 12px; color: #385164; cursor: pointer; font-size: 12px; font-weight: 750; }
+    .telemetry dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; margin: 0; padding: 0 12px 12px; font-size: 11px; }
+    .telemetry dt { color: var(--muted); }
+    .telemetry dd { margin: 0; color: var(--ink); font-weight: 700; text-align: right; }
+    .footnote { margin: 18px 2px 0; color: var(--muted); font-size: 11px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-panel { order: -1; }
+      .intro { align-items: start; flex-direction: column; }
+      .assignment { width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner, main { width: min(100% - 24px, 1120px); }
+      .topbar-inner { min-height: 60px; }
+      .demo-label { max-width: 135px; text-align: right; }
+      main { padding-top: 25px; }
+      .form-panel { padding: 17px; }
+      .field-grid { grid-template-columns: 1fr; gap: 10px; }
+      .panel-heading { flex-direction: column; }
+      .status-badge { align-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>ROUTELOGIC</span></div>
+      <span class="demo-label">Interactive prototype · sample data only</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Coordinator workspace</div>
+        <h1 id="page-title">Compliance checklist</h1>
+        <p>Review pre-filled assignment details, complete the required checks, and submit one trustworthy record.</p>
+      </div>
+      <div class="assignment">
+        <span>Assignment</span>
+        <strong>Daily vehicle readiness</strong>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="form-title">Complete this checklist</h2>
+            <p class="subheading">Required information is marked with an asterisk.</p>
+          </div>
+          <span id="statusBadge" class="status-badge" data-state="draft">Draft</span>
+        </div>
+        <p id="draftNote" class="draft-note">Your draft is saved on this device as you work.</p>
+
+        <form id="checklistForm" novalidate>
+          <fieldset id="assignmentFields">
+            <legend>Review assignment details</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="routeId">Route ID <span class="required">*</span></label>
+                <input id="routeId" name="routeId" type="text" value="RT-4821" required autocomplete="off" aria-describedby="routeIdHelp routeIdError">
+                <small id="routeIdHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
+                <small id="routeIdError" class="field-error" data-error-for="routeId"></small>
+              </div>
+              <div class="field">
+                <label for="account">Account <span class="required">*</span></label>
+                <input id="account" name="account" type="text" value="Northstar Logistics" required autocomplete="organization" aria-describedby="accountHelp accountError">
+                <small id="accountHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
+                <small id="accountError" class="field-error" data-error-for="account"></small>
+              </div>
+              <div class="field">
+                <label for="vehicle">Vehicle / asset ID <span class="required">*</span></label>
+                <input id="vehicle" name="vehicle" type="text" value="VH-208" required autocomplete="off" aria-describedby="vehicleHelp vehicleError">
+                <small id="vehicleHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
+                <small id="vehicleError" class="field-error" data-error-for="vehicle"></small>
+              </div>
+              <div class="field">
+                <label for="odometer">Odometer reading <span class="required">*</span></label>
+                <input id="odometer" name="odometer" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="odometerHelp odometerError">
+                <small id="odometerHelp" class="field-help">Enter the current reading in miles.</small>
+                <small id="odometerError" class="field-error" data-error-for="odometer"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <hr class="section-rule">
+
+          <fieldset id="requiredChecks">
+            <legend>Complete required checks</legend>
+            <div class="checks">
+              <label class="check-row" for="walkaround">
+                <input id="walkaround" name="walkaround" type="checkbox" required aria-describedby="walkaroundError">
+                <span class="check-copy">Vehicle walk-around completed <span class="required">*</span><small>Confirm the vehicle has been checked for visible safety issues.</small></span>
+              </label>
+              <small id="walkaroundError" class="field-error" data-error-for="walkaround"></small>
+              <label class="check-row" for="safetyEquipment">
+                <input id="safetyEquipment" name="safetyEquipment" type="checkbox" required aria-describedby="safetyEquipmentError">
+                <span class="check-copy">Required safety equipment verified <span class="required">*</span><small>Confirm required equipment is present and in serviceable condition.</small></span>
+              </label>
+              <small id="safetyEquipmentError" class="field-error" data-error-for="safetyEquipment"></small>
+              <label class="check-row" for="documents">
+                <input id="documents" name="documents" type="checkbox" required aria-describedby="documentsError">
+                <span class="check-copy">Vehicle documents verified <span class="required">*</span><small>Confirm required vehicle documents are current and available.</small></span>
+              </label>
+              <small id="documentsError" class="field-error" data-error-for="documents"></small>
+            </div>
+            <div class="field" style="margin-top: 13px">
+              <label for="evidenceRef">Inspection evidence reference <span class="required">*</span></label>
+              <input id="evidenceRef" name="evidenceRef" type="text" required autocomplete="off" placeholder="For example, inspection record number" aria-describedby="evidenceHelp evidenceRefError">
+              <small id="evidenceHelp" class="field-help">Enter the reference for the required inspection evidence.</small>
+              <small id="evidenceRefError" class="field-error" data-error-for="evidenceRef"></small>
+            </div>
+          </fieldset>
+
+          <div id="errorSummary" class="error-summary" role="alert" hidden></div>
+          <div class="actions">
+            <button id="submitButton" class="primary-button" type="submit">Submit compliance checklist</button>
+            <button id="newChecklistButton" class="secondary-button" type="button" hidden>Start a new demo checklist</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel side-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">Checklist progress</h2>
+        <div class="progress-copy"><span>Required fields complete</span><strong id="progressText">0 of 8</strong></div>
+        <progress id="progressBar" value="0" max="8" aria-label="Required fields completed">0 of 8</progress>
+        <p id="progressHint" class="side-copy">Complete every required field before submitting.</p>
+
+        <div class="trust-box">
+          <strong>Draft recovery</strong>
+          Your progress is saved in this browser. You can close the page and return to this demo.
+        </div>
+
+        <details class="telemetry">
+          <summary>Prototype evaluation signals</summary>
+          <dl>
+            <dt>Elapsed time</dt><dd id="elapsedMetric">0:00</dd>
+            <dt>Fields reviewed</dt><dd id="reviewedMetric">0</dd>
+            <dt>Prefilled values corrected</dt><dd id="correctedMetric">0</dd>
+            <dt>Validation attempts</dt><dd id="validationMetric">0</dd>
+            <dt>Submission</dt><dd id="submissionMetric">Not submitted</dd>
+            <dt>Sync state</dt><dd id="syncMetric">Draft</dd>
+          </dl>
+        </details>
+
+        <details class="prototype-tools">
+          <summary>Prototype state controls</summary>
+          <p>Demo-only controls for reviewing submission and sync states. No live records are sent.</p>
+          <div class="tool-actions">
+            <button id="syncSuccessButton" class="secondary-button" type="button" disabled>Mark sync successful</button>
+            <button id="syncFailureButton" class="secondary-button" type="button" disabled>Simulate sync failure</button>
+            <button id="retrySyncButton" class="secondary-button" type="button" disabled>Retry sync</button>
+          </div>
+        </details>
+      </aside>
+    </div>
+    <p class="footnote">Prototype only: sample checklist, local browser storage, and simulated sync states. Do not enter real customer or compliance data.</p>
+  </main>
+
+  <script>
+    (() => {
+      const storageKey = "routelogic-compliance-checklist-prototype-v1";
+      const seedValues = {
+        routeId: "RT-4821",
+        account: "Northstar Logistics",
+        vehicle: "VH-208",
+        odometer: "",
+        walkaround: false,
+        safetyEquipment: false,
+        documents: false,
+        evidenceRef: ""
+      };
+      const statusLabels = {
+        draft: "Draft",
+        submitted: "Submitted · sync pending",
+        "sync-failed": "Sync failed",
+        synced: "Submitted · synced"
+      };
+      const form = document.getElementById("checklistForm");
+      const requiredFields = [...form.querySelectorAll("[required]")];
+      const notice = document.getElementById("notice");
+      const errorSummary = document.getElementById("errorSummary");
+      const statusBadge = document.getElementById("statusBadge");
+      const submitButton = document.getElementById("submitButton");
+      const newChecklistButton = document.getElementById("newChecklistButton");
+      const stateButtons = {
+        success: document.getElementById("syncSuccessButton"),
+        failure: document.getElementById("syncFailureButton"),
+        retry: document.getElementById("retrySyncButton")
+      };
+
+      function freshState() {
+        return {
+          values: { ...seedValues },
+          status: "draft",
+          startedAt: Date.now(),
+          submittedAt: null,
+          reviewed: [],
+          corrected: [],
+          validationAttempts: 0,
+          savedAt: null
+        };
+      }
+
+      let state = freshState();
+
+      function showNotice(message) {
+        notice.textContent = message;
+        notice.hidden = !message;
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (!saved) return;
+          const parsed = JSON.parse(saved);
+          if (!parsed || typeof parsed !== "object" || !parsed.values || typeof parsed.values !== "object") {
+            throw new Error("Saved draft has an unexpected format.");
+          }
+          state = {
+            ...freshState(),
+            ...parsed,
+            values: { ...seedValues, ...parsed.values },
+            reviewed: Array.isArray(parsed.reviewed) ? parsed.reviewed : [],
+            corrected: Array.isArray(parsed.corrected) ? parsed.corrected : []
+          };
+          showNotice(state.status === "draft"
+            ? "Your saved draft was restored from this browser."
+            : "Your submitted checklist and sync state were restored from this browser.");
+        } catch (error) {
+          showNotice("The saved draft could not be restored. This demo will start a new checklist. " + error.message);
+          state = freshState();
+        }
+      }
+
+      function readFormValues() {
+        const values = {};
+        for (const field of requiredFields) {
+          values[field.id] = field.type === "checkbox" ? field.checked : field.value;
+        }
+        return values;
+      }
+
+      function persistState() {
+        state.values = readFormValues();
+        const previousSavedAt = state.savedAt;
+        state.savedAt = Date.now();
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          state.savedAt = previousSavedAt;
+          showNotice("This browser could not save the draft. Keep this page open or try another browser. " + error.message);
+          return false;
+        }
+      }
+
+      function fieldIsComplete(field) {
+        if (field.type === "checkbox") return field.checked;
+        if (!field.value.trim()) return false;
+        return field.type !== "number" || (field.validity.valid && Number(field.value) >= 0);
+      }
+
+      function updateProgress() {
+        const complete = requiredFields.filter(fieldIsComplete).length;
+        const total = requiredFields.length;
+        document.getElementById("progressText").textContent = `${complete} of ${total}`;
+        const progress = document.getElementById("progressBar");
+        progress.max = total;
+        progress.value = complete;
+        progress.textContent = `${complete} of ${total}`;
+        document.getElementById("progressHint").textContent = complete === total
+          ? "All required fields are complete. Review, then submit."
+          : `${total - complete} required ${total - complete === 1 ? "field remains" : "fields remain"} before submission.`;
+      }
+
+      function elapsedLabel() {
+        const end = state.submittedAt || Date.now();
+        const seconds = Math.max(0, Math.floor((end - state.startedAt) / 1000));
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      }
+
+      function renderStatus() {
+        statusBadge.dataset.state = state.status;
+        statusBadge.textContent = statusLabels[state.status] || statusLabels.draft;
+        document.getElementById("draftNote").textContent = state.status === "draft"
+          ? (state.savedAt ? `Draft saved on this device at ${new Date(state.savedAt).toLocaleTimeString()}.` : "No draft has been saved on this device yet.")
+          : (state.status === "sync-failed"
+            ? "Your submitted checklist is preserved on this device. Retry sync when ready."
+            : "This prototype records submission locally and does not send real data.");
+        const isDraft = state.status === "draft";
+        for (const field of form.querySelectorAll("input")) field.disabled = !isDraft;
+        submitButton.hidden = !isDraft;
+        newChecklistButton.hidden = isDraft;
+        stateButtons.success.disabled = !["submitted", "sync-failed"].includes(state.status);
+        stateButtons.failure.disabled = !["submitted", "synced"].includes(state.status);
+        stateButtons.retry.disabled = state.status !== "sync-failed";
+        document.getElementById("syncMetric").textContent = statusLabels[state.status] || statusLabels.draft;
+        document.getElementById("submissionMetric").textContent = state.submittedAt
+          ? new Date(state.submittedAt).toLocaleTimeString()
+          : "Not submitted";
+        document.getElementById("elapsedMetric").textContent = elapsedLabel();
+      }
+
+      function render() {
+        for (const field of requiredFields) {
+          const value = state.values[field.id];
+          if (field.type === "checkbox") field.checked = Boolean(value);
+          else field.value = value ?? "";
+        }
+        updateProgress();
+        renderStatus();
+        document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
+        document.getElementById("correctedMetric").textContent = String(state.corrected.length);
+        document.getElementById("validationMetric").textContent = String(state.validationAttempts);
+      }
+
+      function clearFieldError(field) {
+        field.removeAttribute("aria-invalid");
+        const error = form.querySelector(`[data-error-for="${field.id}"]`);
+        if (error) error.textContent = "";
+      }
+
+      function errorFor(field) {
+        if (field.type === "checkbox") return "Confirm this required check before submitting.";
+        if (!field.value.trim()) return "This field is required.";
+        if (field.type === "number" && (!field.validity.valid || Number(field.value) < 0)) {
+          return "Enter a valid reading of 0 or greater.";
+        }
+        return "";
+      }
+
+      function updateDraft(event) {
+        if (state.status !== "draft") return;
+        const field = event.target;
+        if (field.matches("input")) {
+          state.values[field.id] = field.type === "checkbox" ? field.checked : field.value;
+          clearFieldError(field);
+          errorSummary.hidden = true;
+          if (["routeId", "account", "vehicle"].includes(field.id) && field.value !== seedValues[field.id]) {
+            if (!state.corrected.includes(field.id)) state.corrected.push(field.id);
+          }
+        }
+        persistState();
+        updateProgress();
+        document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
+        document.getElementById("correctedMetric").textContent = String(state.corrected.length);
+      }
+
+      form.addEventListener("focusin", event => {
+        const field = event.target;
+        if (field.matches("input") && !state.reviewed.includes(field.id)) {
+          state.reviewed.push(field.id);
+          persistState();
+          document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
+        }
+      });
+      form.addEventListener("input", updateDraft);
+      form.addEventListener("change", updateDraft);
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (state.status !== "draft") return;
+        state.validationAttempts += 1;
+        const invalidFields = requiredFields.filter(field => !fieldIsComplete(field));
+        for (const field of requiredFields) {
+          const message = errorFor(field);
+          const error = form.querySelector(`[data-error-for="${field.id}"]`);
+          if (message) field.setAttribute("aria-invalid", "true");
+          else field.removeAttribute("aria-invalid");
+          if (error) error.textContent = message;
+        }
+        document.getElementById("validationMetric").textContent = String(state.validationAttempts);
+        if (invalidFields.length) {
+          errorSummary.textContent = `Complete or correct ${invalidFields.length} highlighted ${invalidFields.length === 1 ? "field" : "fields"} before submitting.`;
+          errorSummary.hidden = false;
+          persistState();
+          invalidFields[0].focus();
+          return;
+        }
+        state.values = readFormValues();
+        state.status = "submitted";
+        state.submittedAt = Date.now();
+        persistState();
+        render();
+        showNotice("Checklist submitted in this demo. No live compliance record was created.");
+      });
+
+      stateButtons.success.addEventListener("click", () => {
+        if (!["submitted", "sync-failed"].includes(state.status)) return;
+        state.status = "synced";
+        persistState();
+        render();
+        showNotice("Demo sync succeeded. No data was sent to RouteLogic.");
+      });
+
+      stateButtons.failure.addEventListener("click", () => {
+        if (!["submitted", "synced"].includes(state.status)) return;
+        state.status = "sync-failed";
+        persistState();
+        render();
+        showNotice("Demo sync failed. Your submitted checklist remains saved on this device.");
+      });
+
+      stateButtons.retry.addEventListener("click", () => {
+        if (state.status !== "sync-failed") return;
+        state.status = "submitted";
+        persistState();
+        render();
+        showNotice("Retry queued in this demo. Use the state controls to mark the sync result.");
+      });
+
+      newChecklistButton.addEventListener("click", () => {
+        state = freshState();
+        errorSummary.hidden = true;
+        showNotice("Started a new sample checklist.");
+        render();
+        persistState();
+        render();
+        form.querySelector("#routeId").focus();
+      });
+
+      loadState();
+      render();
+      if (!state.savedAt && state.status === "draft") {
+        persistState();
+        render();
+      }
+      window.setInterval(() => {
+        if (state.status === "draft") document.getElementById("elapsedMetric").textContent = elapsedLabel();
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

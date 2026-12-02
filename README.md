@@ -1,8 +1,8 @@
-# My Product: Product Management Final Project - Andreas Bengtsson
+# Product Management Final Project — Andreas Bengtsson
 
-> My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
+> My final project for Product School's **Product Management** certification. The current work covers Modules 1–4 and develops RouteLogic Velocity, with a One-Click Compliance Checklist selected as the focused Module 4 pilot.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
+This is an **individual project**. The broader product context is RouteLogic Velocity, a driver-focused effort to make essential fleet tasks easier and more dependable. The roadmap also evaluates a distinct coordinator compliance opportunity; the Module 4 PRD narrows that work to the One-Click Compliance Checklist.
 
 ---
 
@@ -10,21 +10,21 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
-| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
-| 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
-| 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
-| 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| 1 | **Strategic Discovery Map** (groundwork) | M1 | In progress | `01-product-thinking/strategic-map.md` |
+| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | In progress | `01-product-thinking/problem-hook.md` |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | In progress | `02-discovery/ai-synthesis.md` |
+| 2 | **Competitive Analysis & Journey Map** | M2 | In progress | `02-discovery/competitive-and-journey.md` |
+| 3 | **Hypothesis & Success Metrics** | M3 | In progress | `03-analytics/hypothesis-and-metrics.md` |
+| 4 | **Roadmap, PRD & Prototype** | M4 | In progress | `04-roadmap/roadmap-prd-prototype.md` |
+| 4 | **PRD & Prototype Sprint** | M4 | In progress; local prototype available | `04-roadmap/prd-and-prototype.md` |
+| 5 | **Experimentation Plan** | M5 | Not started | `05-experimentation/experimentation-plan.md` |
+| 6 | **GTM Strategy & Success Dashboard** | M6 | Not started | `06-launch/gtm-and-dashboard.md` |
+| 6 | **Individual Insights** (reflection) | M6 | Not started | Filled in on the Final Project Deliverables Builder |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | Not started | Downloaded from the builder and submitted with your repo link |
 
 ## The project in one sentence
 
-_What is your product concept, who is it for, and what's the single bet you're making?_
+_RouteLogic Velocity helps frontline fleet teams complete essential work with less friction. The focused Module 4 bet is that a simpler, validated One-Click Compliance Checklist will help coordinators complete compliance checks faster without reducing record quality or manager confidence._
 
 ___
 
@@ -43,12 +43,18 @@ pm-final-project/
 │   └── problem-hook.md                    ← M1 lab 2: problem hook + value prop ★ Deliverable 1
 ├── 02-discovery/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
-│   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   ├── competitive-and-journey.md         ← M2 lab 2: evidence-based driver workaround
+│   ├── velocity_future_state_journey.md   ← Driver future-state journey
+│   ├── future-state.html                  ← Visual version of the future-state journey
+│   ├── velocity_future_state_journey_visual.md ← Alternate journey visualization
+│   └── primary-success-factor-notes.md     ← Coordinator checklist success-factor notes
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
-│   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   ├── routelogic-velocity-roadmap.html   ← Interactive roadmap visualization
+│   ├── prd-and-prototype.md               ← M4 lab 2: focused checklist PRD
+│   └── one-click-compliance-checklist-prototype.html ← Interactive local prototype
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
 └── 06-launch/
