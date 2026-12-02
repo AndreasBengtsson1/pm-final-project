@@ -1,20 +1,20 @@
-# Feature Roadmap, Module 4 · RouteLogic Velocity
+# Feature Roadmap, Module 4 · RouteLogic
 
 **Team:** 2 engineers + 1 designer + 1 CS lead
 
-## Strategic anchors
+## Strategic context: broader driver-focused Velocity initiative
 - **Broader Initiative Persona:** Frontline delivery driver
 - **Broader Initiative Primary Metric:** Median time to complete core in-app tasks — open the route and record delivery outcomes
 - **Broader Initiative Moment of Misery:** The app crashes or loses connectivity mid-route, or essential actions require too many steps, forcing drivers to use paper, screenshots, calls, or texts
 - **Broader Initiative Guardrail:** Successful route completion rate, especially on Android 12/13 for routes with more than 40 stops
 
-## Scope correction
-The repository evidence identifies **frontline coordinators** as the role responsible for compliance checks. Compliance Checks take 14.6 minutes against a 3-minute benchmark, and completion falls to 48% after route assignment. Those numbers must not be attributed to drivers. The One-Click Compliance Checklist is therefore scoped to coordinators, with its own pilot metric and quality guardrails rather than the broader driver task-time metric.
+## Scope and evidence boundary
+This roadmap compares opportunities across two related but distinct roles: drivers in the broader Velocity initiative and coordinators completing compliance checks. The current top-ranked pilot is the **One-Click Compliance Checklist for coordinators**, not a driver feature. Reported compliance snapshots (14.6 minutes and 48% completion) must be validated for coordinator-only roles and consistent event definitions before they become pilot baselines; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails, while the other roadmap items retain their own target users and rationale.
 
 ## Scoring
 | Feature | Value | Effort | Quadrant | Decision | Rationale |
 |---|---:|---:|---|---|---|
-| B1 One-Click Compliance Checklist | 4 | 3 | Major Project | Now | Directly addresses the coordinator compliance workflow: pre-fill known data and reduce the 14.6-minute baseline while validating a 48% funnel and protecting record completeness. |
+| B1 One-Click Compliance Checklist | 4 | 3 | Major Project | Now | Directly addresses the coordinator compliance workflow: pre-fill known data and test against reported 14.6-minute and 48% snapshots after validating the role, event definitions, and baselines; protect record completeness. |
 | B2 Smart Daily Report Auto-Fill | 2 | 4 | Time Sinker | Cut | Reporting is a separate coordinator workflow and does not address the anchored compliance funnel. Reliable AI autofill is too costly for this pilot. |
 | B3 Shift Handoff Wizard | 2 | 3 | Time Sinker | Cut | Useful handoff effort is not the same job as compliance-check completion and lacks a direct quality guardrail. |
 | B4 Mobile-First Coordinator Dashboard | 1 | 4 | Time Sinker | Cut | It serves coordinators, but it broadens the scope from the focused compliance workflow and is costly for a first pilot. |
@@ -31,9 +31,9 @@ The repository evidence identifies **frontline coordinators** as the role respon
 
 **Persona:** Frontline coordinator responsible for compliance checks
 
-**Moment of misery:** The coordinator must repeatedly enter or verify compliance information and navigate a broken 14.6-minute workflow, causing incomplete or abandoned checks.
+**Moment of misery:** The coordinator must repeatedly enter or verify compliance information in a time-consuming workflow. The reported 14.6-minute duration and incomplete or abandoned checks need role-specific baseline and event validation.
 
-**Primary metric:** Median average compliance-check completion time, from start to successful submission. Target: ≤7.3 minutes (at least 50% reduction) after an established coordinator-only baseline.
+**Primary metric:** Median compliance-check completion time, from start to successful submission. If the reported 14.6-minute snapshot is validated as the coordinator-only baseline, target ≤7.3 minutes (at least 50% reduction).
 
 **Guardrails:** Compliance-record completeness, manager compliance CSAT, and compliance-check funnel completion must not regress.
 
