@@ -1,43 +1,43 @@
 # Hypothesis & Success Metrics (Module 3)
 
-## Pre-work · Hypothesis check
-- **Role , who you are solving for (from M2):** Frontline delivery driver
-- **Goal , what this user is ultimately trying to achieve:** Complete stops and record delivery outcomes quickly while keeping access to an accurate route.
-- **Friction / moment of misery , the specific pain blocking their goal:** During a shift, essential actions are buried or take too many steps, while the app can crash on Android 12/13 on routes with more than about 40 stops, fail offline, lag on route changes, and silently fail to upload delivery photos. Route recommendations can also miss closures and local access constraints, so drivers lose time and confidence - and fall back to paper, screenshots, calls or texts, and manual route overrides.
-- **Current workaround , the external tool or manual process they rely on (M2):** Paper manifest or screenshots to preserve the route; phone calls or texts to dispatch for route details or delivery updates; WhatsApp for coordination; personal knowledge to override inaccurate route recommendations.
-- **Problem Hook , your one-sentence framing of the business crisis (M1):** RouteLogic must make critical fleet tasks fast and dependable for drivers and dispatchers, or frontline teams will keep moving daily operations to workarounds and customers may move to leaner alternatives.
-- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline fleet teams, Velocity makes essential actions easier to find and urgent issues faster to resolve. Launching now is important because cumbersome workflows and reliability gaps are already driving workarounds, weakening adoption, and putting customer renewals at risk.
+## Scope correction
 
-## Read your data snapshots
-- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Adoption is concentrated in a few features used for frontline work: drivers’ usage of Live Dispatch, Route Optimizer, and Compliance Checklist is 88%, 72%, and 64%, respectively. Their usage of Financial Reporting, Shift Scheduling, and AI Predictive ETAs is much lower—3%, 15%, and 11%. This supports the idea that drivers engage most with core operational tools, while some other features may add complexity without serving their daily needs. It doesn’t prove that low adoption is caused by feature overload; the interview feedback about buried actions and menus provides that additional evidence.
+This file contains two distinct jobs:
 
-For coordinators, 42% Shift Scheduling adoption suggests a meaningful adoption gap: 58% did not use it daily. That fits the broader M2 theme of difficulty finding or using relevant functionality, but the snapshot alone doesn’t show that scheduling is a specific moment of misery or explain why adoption is lower.
-- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Partially. The workflow data supports the broader M2 finding that RouteLogic can feel slow and cumbersome, but it describes coordinators, whereas our M2 persona is a frontline delivery driver. It also doesn’t identify which manual tools coordinators use, so it can’t confirm a specific workaround such as WhatsApp or calls.
+1. **Velocity initiative hypothesis:** reduce driver route/task friction and improve operational continuity.
+2. **One-Click Compliance Checklist hypothesis:** reduce compliance-check effort for **frontline coordinators**.
 
-The clearest friction is Compliance Checks: they take 14.6 minutes against a 3-minute benchmark, and the funnel falls from 71% at route assignment to 48% at compliance checks. Handoff and daily reporting are also slower than benchmark. These gaps help explain why coordinators may not complete the digital workflow, though the data alone doesn’t prove the cause or the alternative process they use.
-- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** The cell that most closely maps to my frontline delivery driver persona is Drivers × Scheduling (1.9/5, Critical). It signals very low satisfaction with a feature cluster related to organizing work, which aligns with the driver’s need to access and follow an accurate route. Drivers × Compliance (2.8/5, Weak) is also relevant to workflow friction. However, neither cell directly measures the reported Android crashes, offline failures, delayed route changes, or photo-upload problems—those remain specific research findings, not conclusions from this heatmap.
+The 14.6-minute Compliance Check time and 48% funnel completion are coordinator data. They must not be presented as evidence that drivers spend 14.6 minutes completing compliance checks.
 
-The NPS trend strengthens the urgency of the M1 Problem Hook: coordinator NPS has fallen 30 points from +18. The reported daily time lost to workarounds has risen from about 9 to 31 minutes, and 4 of 5 accounts now cite complexity as a churn reason. The pilot’s 34% faster route assignment supports the value of reducing workflow friction, though it does not demonstrate that all the driver reliability issues are resolved.
+## Velocity initiative · driver hypothesis
 
-Pivot check: Drivers rate Core Dispatch 4.3/5, so the data does not suggest that every core feature is failing. Keep the initiative focused on the weakest frontline experiences and reliability gaps, rather than treating general dispatch satisfaction as the main problem.
+- **Role:** Frontline delivery driver
+- **Goal:** Complete stops and record delivery outcomes quickly while keeping access to an accurate route.
+- **Friction / moment of misery:** During a shift, essential actions are buried or take too many steps. The app can crash on Android 12/13 on routes with more than roughly 40 stops, lose offline route access, lag on route changes, or fail photo uploads. This can force paper manifests, screenshots, calls, texts, and manual route overrides.
+- **Primary success metric:** Median time to complete core in-app driver tasks — especially opening a route and recording a stop outcome — without an off-platform workaround.
+- **Guardrail:** Successful route completion rate, especially for Android 12/13 routes with more than 40 stops and low-connectivity conditions. It must not decline as task speed improves.
+- **Decision window:** Run a 4–6 week pilot with a baseline period and representative drivers, including high-risk Android and low-connectivity routes. Require exact numeric thresholds to be agreed before launch.
+- **Driver hypothesis:** If Velocity makes essential driver actions easier to find and preserves route, stop, and proof state through app or connectivity interruptions, more drivers will complete and record daily work in RouteLogic with less time lost to manual workarounds.
 
-## Step 3 · Craft your hypothesis
-- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** Drivers describe losing route access, struggling to complete routine tasks, and falling back on workarounds. 
+## Compliance Checklist · coordinator hypothesis
 
-Elena said: 
-“The app crashed mid-route and lost my remaining stops. I had to call the office to read them to me off a screen. Twenty minutes gone.” 
+- **Role:** Frontline coordinator responsible for compliance checks.
+- **Goal:** Complete required compliance records quickly and accurately before or during route operations.
+- **Friction / moment of misery:** Compliance Checks take 14.6 minutes against a 3-minute benchmark, and workflow completion falls from 71% at route assignment to 48% at compliance checks. Coordinators lose time repeatedly finding, entering, correcting, or validating required information.
+- **Primary success metric:** Median elapsed time from starting to successfully submitting a compliance check.
+- **Proposed target:** Reduce from a validated coordinator-only baseline of 14.6 minutes to 7.3 minutes or less — at least 50% improvement.
+- **Supporting behavior metric:** Improve the compliance-check funnel completion rate from the documented 48% baseline after defining and validating the event.
+- **Supporting experience metric:** Improve Coordinator Compliance CSAT from 2.8/5 after establishing a consistent baseline.
+- **Quality guardrails:**
+  - Compliance-record completeness must not decline.
+  - Manager Compliance CSAT must remain at or above 3.9/5.
+  - Compliance-check funnel completion must not regress.
+- **Decision window:** Run a comparable baseline and 4-week pilot across three representative accounts. Treat baselines as role-specific and validate event definitions before calculating targets.
+- **Coordinator hypothesis:** If RouteLogic pre-fills reliable known values and presents coordinators with only the required checks in one validated flow, coordinators can reduce median completion time from 14.6 minutes to 7.3 minutes or less while keeping records complete and managers confident.
 
-The bug report specifies crashes on Android 12/13 when routes exceed roughly 40 stops. 
+## Measurement caveats
 
-Other reported workarounds include paper manifests, screenshots, and texting dispatch.
-- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** The strongest quantified business signals are 31 minutes a day lost to manual workarounds versus about 9 minutes two years ago, and 
-4 of 5 accounts citing complexity as a churn reason versus 1 of 8 previously. Drivers’ CSAT is 1.9/5 for Scheduling and 2.8/5 for Compliance. 
-
-These support frontline workflow pain, but do not directly quantify Android crashes or offline route loss.
-- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Frontline delivery driver completing a multi-stop route. They want to complete stops and record delivery outcomes quickly while keeping access to an accurate route. Their confirmed friction is that essential actions are cumbersome or hard to find, while crashes, poor offline access, delayed route changes, and unreliable photo uploads can interrupt work and prompt paper, screenshots, or calls to dispatch.
-- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Drivers lack a fast, dependable way to continue route work and record stop outcomes when the app, network, or route changes - forcing them to spend time reconstructing work through manual backups and contacting dispatch.
-- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** More drivers complete and record daily work in RouteLogic rather than relying on paper, screenshots, or calls. This should reduce time lost to workarounds, strengthen perceived product value, and help address the complexity-related churn risk - supporting retention and renewals.
-- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Median time to complete core driver tasks in-app - such as opening the route and recording a stop-paired with the percentage of assigned stops completed and recorded in RouteLogic without an off-platform workaround. Establish a baseline before the pilot.
-- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Successful route completion rate, tracked especially for Android 12/13 routes with more than 40 stops and low-connectivity conditions. It must not decline as task speed improves; also monitor proof-of-delivery upload success to catch evidence loss.
-- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Run a 4–6 week pilot with a baseline period and a representative set of drivers, including long-route Android users and low-connectivity routes. Consider scaling if core-task time improves materially and in-app completion rises without a decline in route completion or proof-of-delivery success. If the pilot lacks enough exposure to the high-risk route and device conditions, extend it rather than treating the absence of observed failures as proof of safety. Set exact numeric thresholds with the team before launch.
-- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** If Velocity makes essential driver actions easier to find and helps preserve route, stop, and proof-of-delivery progress through app or connectivity failures, then frontline drivers will complete more work in RouteLogic with less time spent on manual workarounds, improving perceived value and helping reduce complexity-related churn and renewal risk.
+- The 31-minute daily workaround figure is a snapshot and needs a validated coordinator-only baseline.
+- Compliance baselines must be segmented by coordinator role rather than combined with driver or manager behavior.
+- The 48% funnel and 14.6-minute workflow time require consistent event definitions.
+- Do not attribute compliance metrics to drivers unless a driver workflow is separately observed and instrumented.
