@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1324">
+<title>RouteLogic Velocity — Product Roadmap</title>
+<style>
+  :root{color-scheme:dark;--bg:#0b1324;--panel:#111d33;--panel2:#14223b;--line:#263653;--text:#edf3ff;--muted:#9cacc6;--cyan:#56d6d1;--lime:#c8f36a;--amber:#ffca73;--red:#ff8d91;--shadow:0 18px 48px #03091666}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 18% -5%,#1b3656 0,transparent 37%),radial-gradient(ellipse at 100% 13%,#133642 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+  button,input{font:inherit}button{color:inherit}.shell{max-width:1240px;margin:auto;padding:34px 26px 76px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:44px}.brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:750;letter-spacing:.03em}.mark{width:35px;height:35px;border:1px solid #427c89;background:linear-gradient(145deg,#163b4d,#162944);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:17px;box-shadow:0 0 24px #39d9cf22}.team-pill,.eyebrow,.count,.tag{border:1px solid var(--line);background:#111d33c9;border-radius:999px;color:var(--muted)}.team-pill{padding:8px 13px;font-size:12px;white-space:nowrap}.team-pill b{color:#e5ecfa;font-weight:650}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:25px;margin-bottom:31px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b3c6dd}.live-dot{width:7px;height:7px;background:var(--lime);border-radius:99px;box-shadow:0 0 11px #c8f36a}.hero h1{font-size:clamp(37px,6vw,65px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 12px;font-weight:760}.hero h1 span{color:var(--cyan)}.subtitle{margin:0;color:var(--muted);font-size:16px}.hero-side{display:flex;gap:10px;align-items:center;padding-bottom:3px}.stat{min-width:94px;padding:12px 15px;border:1px solid var(--line);background:#111d33a8;border-radius:15px}.stat strong{display:block;font-size:22px;line-height:1.1}.stat span{font-size:11px;color:var(--muted)}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:17px;background:#101a2dce;box-shadow:var(--shadow)}.search-wrap{display:flex;align-items:center;gap:10px;flex:1;max-width:460px;color:var(--muted)}.search-wrap svg{flex:0 0 auto}.search-wrap input{width:100%;border:0;outline:0;color:var(--text);background:transparent}.search-wrap input::placeholder{color:#788aa6}.toolbar-actions{display:flex;align-items:center;gap:9px}.tool-button{padding:8px 12px;border:1px solid #2c3d5d;border-radius:10px;background:#16243b;color:#dbe7fb;cursor:pointer;font-size:12px;transition:.18s}.tool-button:hover{border-color:#5a8298;background:#1a2d49}.quadrant-note{font-size:11px;color:#91a3bd;padding-right:4px}.quadrant-note b{color:#dce8fa;font-weight:600}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:32px 0 12px}.section-title{display:flex;align-items:center;gap:11px}.section-title h2{margin:0;font-size:18px;letter-spacing:-.02em}.section-title p{margin:3px 0 0;color:var(--muted);font-size:12px}.lane-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font-size:14px}.now .lane-icon{color:var(--cyan);background:#173a43}.next .lane-icon{color:var(--amber);background:#3b3022}.later .lane-icon{color:#b4a4ff;background:#292443}.count{font-size:11px;padding:4px 9px}.lane-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.lane-grid.single{grid-template-columns:minmax(0,1fr)}.feature-card{position:relative;overflow:hidden;min-height:183px;border:1px solid var(--line);border-radius:17px;padding:17px 17px 16px;background:linear-gradient(145deg,#14223a,#101a2d);box-shadow:0 8px 22px #050b1766;transition:transform .2s,border-color .2s}.feature-card:hover{transform:translateY(-3px);border-color:#49617d}.feature-card::before{position:absolute;content:"";left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--cyan));opacity:.85}.now-card{--accent:var(--cyan)}.next-card{--accent:var(--amber)}.later-card{--accent:#b4a4ff}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.feature-id{color:#8295b1;font-size:11px;letter-spacing:.1em;font-weight:700}.quadrant{font-size:10px;font-weight:650;letter-spacing:.045em;color:#c1cee2;border:1px solid #43516b;background:#202b40;border-radius:999px;padding:5px 8px;white-space:nowrap}.feature-card h3{font-size:16px;line-height:1.3;margin:0 0 8px;letter-spacing:-.015em}.feature-card p{margin:0;color:#aab8ce;font-size:13px;line-height:1.6}.empty-lane{border:1px dashed #34445e;border-radius:16px;padding:25px;color:#8394ae;background:#101a2b80;font-size:13px}.empty-lane strong{display:block;color:#d8e2f1;font-size:14px;margin-bottom:3px}.cut-section{margin-top:43px;border:1px solid #47323c;background:linear-gradient(145deg,#211b2a,#161a2a);border-radius:20px;overflow:hidden}.cut-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 20px;border-bottom:1px solid #3c303e}.cut-heading{display:flex;align-items:center;gap:12px}.cut-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:var(--red);background:#3d252e;font-weight:800}.cut-heading h2{margin:0;font-size:17px}.cut-heading p{margin:3px 0 0;font-size:12px;color:#ad9aa8}.cut-count{font-size:12px;color:#d0b4be}.cut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:16px}.cut-card{border:1px solid #3c303e;background:#211d2b;border-radius:14px;padding:14px 15px;min-height:135px}.cut-card .feature-id{color:#ae8492}.cut-card h3{font-size:14px;margin:8px 0 6px;line-height:1.35}.cut-card p{margin:0;color:#b4a7b5;font-size:12px;line-height:1.55}.cut-card .quadrant{color:#c8b8c4;background:#302733;border-color:#59404c}.cut-grid[hidden]{display:none}.cut-head button[aria-expanded="false"] .chevron{transform:rotate(-90deg)}.chevron{display:inline-block;transition:transform .18s;margin-left:4px}.footer{display:flex;justify-content:space-between;gap:16px;margin-top:22px;color:#73849e;font-size:11px}.footer span:last-child{text-align:right}.no-results{display:none;margin:15px 0;padding:20px;border:1px dashed #34445e;border-radius:14px;color:var(--muted);text-align:center}.no-results.show{display:block}
+  @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-side{padding:0}.lane-grid,.cut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quadrant-note{display:none}}
+  @media(max-width:560px){.shell{padding:20px 15px 50px}.topbar{align-items:flex-start;flex-direction:column;margin-bottom:32px}.hero h1{font-size:43px}.hero-side{width:100%}.stat{flex:1}.toolbar{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}.toolbar-actions{justify-content:space-between}.lane-grid,.cut-grid{grid-template-columns:1fr}.feature-card{min-height:0}.section-head{margin-top:27px}.footer{flex-direction:column}.footer span:last-child{text-align:left}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="mark" aria-hidden="true">R</div><span>ROUTELOGIC <span style="color:#56d6d1">VELOCITY</span></span></div>
+    <div class="team-pill">TEAM &nbsp; <b>2 engineers</b> · <b>1 designer</b> · <b>1 CS lead</b></div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <div class="eyebrow"><span class="live-dot"></span> Product roadmap</div>
+      <h1 id="page-title">Focus the work.<br><span>Move the route.</span></h1>
+      <p class="subtitle">A driver-first plan for a more reliable, lower-friction day.</p>
+    </div>
+    <div class="hero-side" aria-label="Roadmap overview">
+      <div class="stat"><strong>01</strong><span>pilot feature</span></div>
+      <div class="stat"><strong>04</strong><span>pilot weeks</span></div>
+      <div class="stat"><strong>03</strong><span>pilot accounts</span></div>
+    </div>
+  </section>
+  <div class="toolbar" role="search">
+    <label class="search-wrap" for="roadmap-search" aria-label="Search roadmap items">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input id="roadmap-search" type="search" placeholder="Search features or rationale…" autocomplete="off">
+    </label>
+    <div class="toolbar-actions">
+      <span class="quadrant-note"><b>Quadrant</b> · not specified in prioritization</span>
+      <button class="tool-button" id="expand-btn" type="button">Expand all</button>
+      <button class="tool-button" id="clear-btn" type="button">Clear search</button>
+    </div>
+  </div>
+  <section class="lane now" aria-labelledby="now-heading">
+    <div class="section-head"><div class="section-title"><div class="lane-icon" aria-hidden="true">↗</div><div><h2 id="now-heading">NOW <span style="color:#56d6d1">/ Pilot</span></h2><p>Weeks 1–4 · 3 accounts</p></div></div><span class="count">1 feature</span></div>
+    <div class="lane-grid" data-lane="now">
+      <article class="feature-card now-card" data-search="b1 one-click compliance checklist drivers spend 14.6 minutes pre-filling substantially reduce in-app task time validate required compliance evidence stays complete">
+        <div class="card-top"><span class="feature-id">B1 · PILOT</span><span class="quadrant" title="Quadrant wasn't included in the supplied prioritization">QUADRANT · TBD</span></div>
+        <h3>One-Click Compliance Checklist</h3>
+        <p>If drivers spend 14.6 minutes on this step, pre-filling could substantially reduce their in-app task time; validate that required compliance evidence stays complete.</p>
+      </article>
+    </div>
+  </section>
+  <section class="lane next" aria-labelledby="next-heading">
+    <div class="section-head"><div class="section-title"><div class="lane-icon" aria-hidden="true">⤴</div><div><h2 id="next-heading">NEXT <span style="color:#ffca73">/ GA Release</span></h2><p>Weeks 5–8</p></div></div><span class="count">0 features</span></div>
+    <div class="empty-lane"><strong>Open runway</strong>No features prioritized for the GA release window.</div>
+  </section>
+  <section class="lane later" aria-labelledby="later-heading">
+    <div class="section-head"><div class="section-title"><div class="lane-icon" aria-hidden="true">⌁</div><div><h2 id="later-heading">LATER <span style="color:#b4a4ff">/ Backlog</span></h2><p>Prioritized for a future planning cycle</p></div></div><span class="count">3 features</span></div>
+    <div class="lane-grid" data-lane="later">
+      <article class="feature-card later-card" data-search="b5 step progress indicator low effort progress dispatch workflow doesn’t address driver task steps route loss delivery recording">
+        <div class="card-top"><span class="feature-id">B5 · BACKLOG</span><span class="quadrant" title="Quadrant wasn't included in the supplied prioritization">QUADRANT · TBD</span></div>
+        <h3>Step Progress Indicator</h3><p>Low effort, but progress through a dispatch workflow doesn’t address driver task steps, route loss, or delivery recording.</p>
+      </article>
+      <article class="feature-card later-card" data-search="b9 compliance audit trail export rationale not provided">
+        <div class="card-top"><span class="feature-id">B9 · BACKLOG</span><span class="quadrant" title="Quadrant wasn't included in the supplied prioritization">QUADRANT · TBD</span></div>
+        <h3>Compliance Audit Trail Export</h3><p>Rationale not provided.</p>
+      </article>
+      <article class="feature-card later-card" data-search="b10 in-app coordinator training targets coordinators rather than drivers doesn’t address route reliability task-flow friction anchors">
+        <div class="card-top"><span class="feature-id">B10 · BACKLOG</span><span class="quadrant" title="Quadrant wasn't included in the supplied prioritization">QUADRANT · TBD</span></div>
+        <h3>In-App Coordinator Training</h3><p>It targets coordinators rather than drivers and doesn’t address the route reliability or task-flow friction in the anchors.</p>
+      </article>
+    </div>
+  </section>
+  <div class="no-results" id="no-results" role="status">No roadmap items match your search.</div>
+  <section class="cut-section" aria-labelledby="cut-heading">
+    <div class="cut-head">
+      <div class="cut-heading"><div class="cut-icon" aria-hidden="true">×</div><div><h2 id="cut-heading">Cut List</h2><p>Deliberately out of scope for this plan</p></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><span class="cut-count">6 items</span><button class="tool-button" id="cut-toggle" type="button" aria-expanded="true" aria-controls="cut-grid">Hide <span class="chevron" aria-hidden="true">⌄</span></button></div>
+    </div>
+    <div class="cut-grid" id="cut-grid">
+      <article class="cut-card" data-search="b2 smart daily report auto-fill cut report effort reporting not anchored route-opening delivery-recording reliable ai autofill costly pilot"><div class="card-top"><span class="feature-id">B2</span><span class="quadrant">CUT</span></div><h3>Smart Daily Report Auto-Fill</h3><p>It may cut report effort, but reporting isn’t the anchored route-opening or delivery-recording task, and reliable AI autofill is costly to pilot.</p></article>
+      <article class="cut-card" data-search="b3 shift handoff wizard cut stated time saving useful feature not clearly tied drivers core route tasks 40-stop completion risk"><div class="card-top"><span class="feature-id">B3</span><span class="quadrant">CUT</span></div><h3>Shift Handoff Wizard</h3><p>The stated time saving is useful, but the feature is not clearly tied to drivers’ core route tasks or the &gt;40-stop completion risk.</p></article>
+      <article class="cut-card" data-search="b4 mobile-first coordinator dashboard cut explicitly serves coordinators not driver persona unlikely move primary metric pilot"><div class="card-top"><span class="feature-id">B4</span><span class="quadrant">CUT</span></div><h3>Mobile-First Coordinator Dashboard</h3><p>It explicitly serves coordinators, not the driver persona, so it is unlikely to move the primary metric in this pilot.</p></article>
+      <article class="cut-card" data-search="b6 driver alert notifications cut route-change alerts stale routes protect completion won’t fix crashes offline access directly speed routine tasks"><div class="card-top"><span class="feature-id">B6</span><span class="quadrant">CUT</span></div><h3>Driver Alert Notifications</h3><p>Route-change alerts could help drivers avoid acting on stale routes and protect completion, though they won’t fix crashes/offline access or directly speed routine tasks.</p></article>
+      <article class="cut-card" data-search="b7 contextual ai eta display cut inline eta little stated friction 11% adoption warning pilot capacity"><div class="card-top"><span class="feature-id">B7</span><span class="quadrant">CUT</span></div><h3>Contextual AI ETA Display</h3><p>Inline ETA does little for the stated friction, and 11% adoption is a warning against spending pilot capacity here.</p></article>
+      <article class="cut-card" data-search="b8 fleet analytics manager view cut manager visibility does not directly reduce driver task time protect route completion"><div class="card-top"><span class="feature-id">B8</span><span class="quadrant">CUT</span></div><h3>Fleet Analytics Manager View</h3><p>Manager visibility does not directly reduce driver task time or protect route completion.</p></article>
+    </div>
+  </section>
+  <footer class="footer"><span>ROUTELOGIC VELOCITY · PRODUCT STRATEGY</span><span>Quadrant badges marked TBD because no quadrant assignments were supplied.</span></footer>
+</main>
+<script>
+(()=>{
+  const search=document.getElementById('roadmap-search');
+  const cards=[...document.querySelectorAll('.feature-card,.cut-card')];
+  const empty=document.getElementById('no-results');
+  const cutGrid=document.getElementById('cut-grid');
+  const cutToggle=document.getElementById('cut-toggle');
+  const expandBtn=document.getElementById('expand-btn');
+  function applySearch(){
+    const q=search.value.trim().toLocaleLowerCase();let shown=0;
+    cards.forEach(card=>{const match=!q||(card.dataset.search||card.innerText).toLocaleLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
+    document.querySelectorAll('.lane').forEach(lane=>{
+      const grid=lane.querySelector('.lane-grid');const emptyLane=lane.querySelector('.empty-lane');
+      if(grid){const visible=[...grid.querySelectorAll('.feature-card')].some(c=>!c.hidden);grid.hidden=!visible;}
+      if(emptyLane)emptyLane.hidden=!!q;
+    });
+    cutGrid.hidden=cutToggle.getAttribute('aria-expanded')!=='true';
+    empty.classList.toggle('show',q.length>0&&shown===0);
+  }
+  search.addEventListener('input',applySearch);
+  document.getElementById('clear-btn').addEventListener('click',()=>{search.value='';applySearch();search.focus();});
+  cutToggle.addEventListener('click',()=>{const open=cutToggle.getAttribute('aria-expanded')==='true';cutToggle.setAttribute('aria-expanded',String(!open));cutToggle.innerHTML=(open?'Show':'Hide')+' <span class="chevron" aria-hidden="true">⌄</span>';applySearch();});
+  expandBtn.addEventListener('click',()=>{const open=cutToggle.getAttribute('aria-expanded')==='true';if(open){cutToggle.setAttribute('aria-expanded','false');cutToggle.innerHTML='Show <span class="chevron" aria-hidden="true">⌄</span>';expandBtn.textContent='Show cut list';}else{cutToggle.setAttribute('aria-expanded','true');cutToggle.innerHTML='Hide <span class="chevron" aria-hidden="true">⌄</span>';expandBtn.textContent='Expand all';}applySearch();});
+})();
+</script>
+</body>
+</html>
