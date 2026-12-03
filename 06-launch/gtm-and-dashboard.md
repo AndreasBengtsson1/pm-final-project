@@ -48,7 +48,7 @@
 
 ### Ownership, Budget & Timeline
 - **Ownership & budget:** PM owns the plan, messaging and metrics; CS lead owns pilot-account communications, enablement and feedback; designer owns the in-app entry point and assets; the 2 engineers own instrumentation and the feature flag. Budget: internal team time only; no paid media spend.
-- **Timeline:** Week −2: re-measure baselines on pilot accounts, run coordinator interviews, finish assets, train CS. Week 0: enable for the three pilot accounts. Weeks 1–4: run the pilot with CS check-ins. Week 5: review results and decide; rollout funding is requested only after this review.
+- **Timeline:** Week −2: re-measure baselines (including compliance-check workaround time) on pilot accounts, complete the interview launch gate, finish assets, train CS. Week 0: enable for the three pilot accounts. Weeks 1–4: run the pilot with CS check-ins. Week 5: review results and decide; rollout funding is requested only after this review.
 
 ### Success Metrics
 - **Metrics:** See the dashboard above. Trial (opened the checklist) and adoption (share of checks started in it). Outcome: median start-to-submit time, funnel completion and Coordinator CSAT. Guardrails: record completeness and Manager CSAT.

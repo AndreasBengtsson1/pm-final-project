@@ -58,6 +58,6 @@ This roadmap scores opportunities for both roles, but commits only to the **One-
 - B8 Fleet Analytics Manager View
 
 ## Pilot decision rule
-- **Ship:** Median compliance-check time improves by at least 50%, coordinator workaround time decreases materially, funnel completion does not regress, Manager Compliance CSAT remains at or above 3.9/5, and record completeness does not decline.
+- **Ship:** Median compliance-check time improves by at least 50%, coordinator compliance-check workaround time falls by at least 50% against the pre-pilot baseline on the same accounts, funnel completion does not regress, Manager Compliance CSAT remains at or above 3.9/5, and record completeness does not decline.
 - **Iterate:** Time or workaround effort improves, but funnel completion, manager confidence, or record completeness regresses.
 - **Stop or redesign:** No meaningful improvement appears or compliance-record completeness or manager confidence declines.

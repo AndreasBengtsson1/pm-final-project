@@ -15,7 +15,11 @@ The plan has three safeguards:
 
 Scope is coordinators only. Nothing in this experiment is attributed to drivers. The pilot is the whole ask: results are brought back before any rollout funding is requested.
 
-**Pre-pilot (week −2 to 0):** re-measure baselines on the pilot accounts, and run a few coordinator interviews and workflow observations to confirm where the 14.6 minutes goes. No coordinator interviews exist in the current research, so this closes the main evidence gap.
+**Pre-pilot (week −2 to 0):** re-measure baselines on the pilot accounts. This includes the compliance-check share of the 31-minute daily workaround figure, measured from the same events used for the pilot, because the 31 minutes covers all coordinator workarounds. Also run coordinator interviews and workflow observations. No coordinator interviews exist in the current research, so this closes the main evidence gap.
+
+**Pre-launch gate (proposed thresholds, confirm before week 0):** the pilot only starts if both hold.
+1. **Interviews:** at least 6 coordinators, at least 2 per pilot account, have been interviewed, and observation sessions show the checklist's assumptions hold. In particular, that coordinators lose time re-entering or looking up values the product could pre-fill, and that they use spreadsheets or messaging to complete or track checks. If most interviewees do not confirm this, redesign the checklist before launching.
+2. **Baseline:** the compliance-check workaround time is measurable (minutes per coordinator per day) on all three accounts. The 50% ship threshold below is applied to this number.
 
 ## What you're testing
 
@@ -25,9 +29,9 @@ Scope is coordinators only. Nothing in this experiment is attributed to drivers.
 | Experiment design (A/B, etc.) | Controlled pilot, 4 weeks, 3 representative accounts, behind a feature flag. Pre-pilot baseline period on the same accounts, plus a concurrent holdout group on the current flow where account size allows (fallback: comparable pre/post cohorts). Sample size and minimum detectable effect are set from the observed baseline variance before launch. Instrumentation required: start, submit, validation-failure, draft-save, and sync-status events, segmented by coordinator role. |
 | Primary metric | Median elapsed time from starting a compliance check to successfully submitting it. |
 | Guardrail metric | (1) Compliance-record completeness must not decline from the pre-pilot baseline. (2) Manager Compliance CSAT stays at or above 3.9/5. (3) Compliance-check funnel completion does not regress from the pre-pilot baseline. |
-| Decision rule (ship / kill / pivot) | **Ship:** median time improves by at least 50%, coordinator workaround time falls materially, funnel completion does not regress, Manager Compliance CSAT is at or above 3.9/5, and record completeness does not decline. **Iterate (pivot):** time or workaround effort improves, but funnel completion, manager confidence or record completeness regresses, so fix the flow and re-test. **Stop or redesign (kill):** no meaningful time or workaround improvement, or record completeness or manager confidence declines. |
+| Decision rule (ship / kill / pivot) | **Ship:** median time improves by at least 50%, coordinator workaround time falls by at least 50% against the pre-pilot baseline measured on the same accounts, funnel completion does not regress, Manager Compliance CSAT is at or above 3.9/5, and record completeness does not decline. **Iterate (pivot):** time or workaround effort improves, but funnel completion, manager confidence or record completeness regresses, so fix the flow and re-test. **Stop or redesign (kill):** no meaningful time or workaround improvement, or record completeness or manager confidence declines. |
 
-Supporting measures (read, not decision-driving): Coordinator Compliance CSAT (target ≥ 3.5/5 versus the 2.8/5 baseline), funnel completion (target ≥ 70% versus 48%), coordinator workaround time versus the 31-minute daily baseline, validation-failure rate, and sync-failed submission rate.
+Supporting measures (read, not decision-driving): Coordinator Compliance CSAT (target ≥ 3.5/5 versus the 2.8/5 baseline), funnel completion target (≥ 70% versus 48%; the ship rule only requires no regression), validation-failure rate, and sync-failed submission rate. Compliance-check workaround time is decision-driving: the ship rule requires a drop of at least 50% against the pre-pilot baseline measured in week −2 to 0, not the 31-minute all-workaround figure.
 
 ## Findings & decision _(after running it)_
 

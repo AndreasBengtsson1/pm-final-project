@@ -23,13 +23,13 @@ For coordinators responsible for compliance checks, a simpler workflow and clear
 
 ## Pilot decision rule
 
-- **Ship:** The 50% completion-time improvement is achieved, workaround time decreases materially, funnel completion does not regress, and Manager Compliance CSAT remains at or above 3.9/5.
+- **Ship:** The 50% completion-time improvement is achieved, compliance-check workaround time falls by at least 50% against the pre-pilot baseline on the same accounts, funnel completion does not regress, and Manager Compliance CSAT remains at or above 3.9/5.
 - **Iterate:** Completion time or workaround time improves, but funnel completion, manager confidence, or record completeness regresses.
 - **Stop or redesign:** No meaningful improvement in completion time or workaround behavior appears, or the product creates a decline in record completeness or manager confidence.
 
 ## Measurement caveats
 
-- The 31-minute daily workaround figure covers all workaround effort; track compliance-check workarounds separately from other coordinator tasks.
+- The 31-minute daily workaround figure covers all workaround effort; the ship rule uses the compliance-check workaround time re-measured on the pilot accounts, not this figure.
 - Compliance-check baselines should be segmented by coordinator role rather than combined with driver or manager behavior.
 - The 48% funnel result and 14.6-minute workflow time require consistent event definitions.
 - The pilot should run for 4 weeks across 3 representative accounts, with comparable pre-pilot and post-pilot cohorts.
