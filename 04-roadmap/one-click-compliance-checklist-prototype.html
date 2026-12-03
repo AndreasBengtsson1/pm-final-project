@@ -87,6 +87,20 @@
     button:disabled, input:disabled { cursor: not-allowed; opacity: .66; }
     .error-summary { margin-top: 14px; padding: 11px 13px; border: 1px solid #e6aaa6; border-radius: 8px; background: var(--red-soft); color: #7f2626; font-size: 13px; }
     .error-summary[hidden] { display: none; }
+    .review-panel { margin-top: 16px; padding: 14px; border: 1px solid #b7d7e0; border-radius: 10px; background: #f5fbfc; }
+    .review-panel[hidden] { display: none; }
+    .review-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .review-heading strong { color: var(--navy); font-size: 13px; }
+    .review-heading span { color: var(--green); font-size: 11px; font-weight: 800; }
+    .review-copy { margin: 4px 0 11px; color: var(--muted); font-size: 12px; }
+    .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; font-size: 12px; }
+    .review-grid div { min-width: 0; }
+    .review-grid dt { color: var(--muted); }
+    .review-grid dd { margin: 1px 0 0; color: var(--ink); font-weight: 750; overflow-wrap: anywhere; }
+    .review-panel[data-state="submitted"] { border-color: #b7d9c2; background: var(--green-soft); }
+    .review-panel[data-state="submitted"] .review-heading span { color: var(--green); }
+    .review-panel[data-state="sync-failed"] { border-color: #e6aaa6; background: var(--red-soft); }
+    .review-panel[data-state="sync-failed"] .review-heading span { color: var(--red); }
     .side-panel { padding: 20px; }
     .side-panel h2 { font-size: 16px; }
     .progress-copy { display: flex; justify-content: space-between; gap: 12px; margin: 19px 0 7px; color: var(--muted); font-size: 12px; }
@@ -124,6 +138,7 @@
       main { padding-top: 25px; }
       .form-panel { padding: 17px; }
       .field-grid { grid-template-columns: 1fr; gap: 10px; }
+      .review-grid { grid-template-columns: 1fr; }
       .panel-heading { flex-direction: column; }
       .status-badge { align-self: start; }
     }
@@ -227,6 +242,19 @@
           </fieldset>
 
           <div id="errorSummary" class="error-summary" role="alert" hidden></div>
+          <section id="reviewPanel" class="review-panel" aria-live="polite" hidden>
+            <div class="review-heading">
+              <strong id="reviewTitle">Ready to submit</strong>
+              <span id="reviewState">All checks complete</span>
+            </div>
+            <p id="reviewCopy" class="review-copy">Confirm these details before creating the compliance record.</p>
+            <dl class="review-grid">
+              <div><dt>Assignment</dt><dd id="reviewAssignment">—</dd></div>
+              <div><dt>Vehicle</dt><dd id="reviewVehicle">—</dd></div>
+              <div><dt>Odometer</dt><dd id="reviewOdometer">—</dd></div>
+              <div><dt>Evidence</dt><dd id="reviewEvidence">—</dd></div>
+            </dl>
+          </section>
           <div class="actions">
             <button id="submitButton" class="primary-button" type="submit">Submit compliance checklist</button>
             <button id="newChecklistButton" class="secondary-button" type="button" hidden>Start a new demo checklist</button>
@@ -309,6 +337,7 @@
           status: "draft",
           startedAt: Date.now(),
           submittedAt: null,
+          recordId: null,
           reviewed: [],
           corrected: [],
           validationAttempts: 0,
@@ -416,6 +445,29 @@
         document.getElementById("elapsedMetric").textContent = elapsedLabel();
       }
 
+      function renderReview() {
+        const values = readFormValues();
+        const complete = requiredFields.every(fieldIsComplete);
+        const reviewPanel = document.getElementById("reviewPanel");
+        const isSubmitted = state.status !== "draft";
+        reviewPanel.hidden = !complete && !isSubmitted;
+        if (reviewPanel.hidden) return;
+        reviewPanel.dataset.state = isSubmitted ? state.status : "ready";
+        document.getElementById("reviewTitle").textContent = isSubmitted
+          ? (state.status === "sync-failed" ? "Submitted record needs sync" : "Submitted record")
+          : "Ready to submit";
+        document.getElementById("reviewState").textContent = isSubmitted
+          ? (state.recordId ? `Record ${state.recordId}` : statusLabels[state.status])
+          : "All checks complete";
+        document.getElementById("reviewCopy").textContent = isSubmitted
+          ? "This demo record is preserved locally. No live compliance record was created."
+          : "Confirm these details before creating the compliance record.";
+        document.getElementById("reviewAssignment").textContent = `${values.routeId || "—"} · ${values.account || "—"}`;
+        document.getElementById("reviewVehicle").textContent = values.vehicle || "—";
+        document.getElementById("reviewOdometer").textContent = values.odometer ? `${values.odometer} mi` : "—";
+        document.getElementById("reviewEvidence").textContent = values.evidenceRef || "—";
+      }
+
       function render() {
         for (const field of requiredFields) {
           const value = state.values[field.id];
@@ -424,6 +476,7 @@
         }
         updateProgress();
         renderStatus();
+        renderReview();
         document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
         document.getElementById("correctedMetric").textContent = String(state.corrected.length);
         document.getElementById("validationMetric").textContent = String(state.validationAttempts);
@@ -495,6 +548,7 @@
         state.values = readFormValues();
         state.status = "submitted";
         state.submittedAt = Date.now();
+        state.recordId = `CMP-${String(Date.now()).slice(-6)}`;
         persistState();
         render();
         showNotice("Checklist submitted in this demo. No live compliance record was created.");
