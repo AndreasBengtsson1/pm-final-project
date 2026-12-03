@@ -56,7 +56,7 @@ Coordinator-specific evidence is quantitative:
 | Coordinator Compliance CSAT vs. Manager Compliance CSAT | 2.8/5 vs. 3.9/5 | Role-specific survey |
 | Time lost to coordinator workarounds | 31 min per day (all workarounds, not only compliance) | Coordinator baseline |
 
-**Evidence gap, and how the pilot closes it:** no coordinator interviews are in the supplied research, so the *why* behind the 14.6 minutes (re-entry, validation, finding required evidence) is inferred. Before week 0, run a handful of coordinator interviews and a workflow observation on the pilot accounts to confirm where the time goes and to collect workaround examples. If this contradicts the PRD's pre-fill and single-flow assumptions, change the design before launch.
+**Evidence gap, and how the pilot closes it:** no coordinator interviews are in the supplied research, so the *why* behind the 14.6 minutes (re-entry, validation, finding required evidence) is inferred. Before week 0, run coordinator interviews (at least 6, at least 2 per pilot account) and workflow observations to confirm where the time goes and to collect real workaround examples. This is a launch gate, not a nice-to-have: if most interviewees do not confirm that re-entry/lookup and spreadsheet or messaging workarounds drive the time, redesign before launch. See the pre-launch gate in `05-experimentation/experimentation-plan.md`.
 
 **Parked bet, driver reliability:** the findings below stay valid and are the evidence base for a future, separate driver-reliability proposal. They are not part of this quarter's ask.
 
