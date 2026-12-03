@@ -1,5 +1,7 @@
 # Velocity Future-State Journey
 
+> **Status: parked.** This driver-reliability journey is not this quarter's bet and is not funded. This quarter's bet is the coordinator compliance checklist; see `coordinator-compliance-journey.md`.
+
 **RouteLogic initiative:** Velocity
 
 **Persona:** Frontline delivery driver

@@ -2,14 +2,18 @@
 
 **Team:** 2 engineers + 1 designer + 1 CS lead
 
-## Strategic context: broader driver-focused Velocity initiative
+## The ask
+**Fund a four-week, three-account pilot of the One-Click Compliance Checklist, and nothing more this quarter.** No rollout, GA or paid-awareness funding is requested now. Results come back at the end of week 4 (review in week 5), and rollout funding is requested only if the ship criteria below are met.
+
+## Strategic context: parked driver-focused Velocity initiative
+The quarter's single bet is coordinator compliance. The driver context below explains where the broader Velocity work comes from; it is not funded this quarter.
 - **Broader Initiative Persona:** Frontline delivery driver
 - **Broader Initiative Primary Metric:** Median time to complete core in-app tasks — open the route and record delivery outcomes
 - **Broader Initiative Moment of Misery:** The app crashes or loses connectivity mid-route, or essential actions require too many steps, forcing drivers to use paper, screenshots, calls, or texts
 - **Broader Initiative Guardrail:** Successful route completion rate, especially on Android 12/13 for routes with more than 40 stops
 
 ## Scope and evidence boundary
-This roadmap compares opportunities across two related but distinct roles: drivers in the broader Velocity initiative and coordinators completing compliance checks. The current top-ranked pilot is the **One-Click Compliance Checklist for coordinators**, not a driver feature. The compliance baselines (14.6 minutes and 48% completion) are coordinator-only measures with consistent event definitions; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails, while the other roadmap items retain their own target users and rationale.
+This roadmap scores opportunities for both roles, but commits only to the **One-Click Compliance Checklist for coordinators**. The compliance baselines (14.6 minutes and 48% completion) are coordinator-only measures with consistent event definitions; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails.
 
 ## Scoring
 | Feature | Value | Effort | Quadrant | Decision | Rationale |
@@ -37,12 +41,12 @@ This roadmap compares opportunities across two related but distinct roles: drive
 
 **Guardrails:** Compliance-record completeness, manager compliance CSAT, and compliance-check funnel completion must not regress.
 
-### NEXT, GA Release (weeks 5-8)
-- _(none until the pilot decision rule is met.)_
+### NEXT, rollout decision gate (week 5)
+- _Not funded or scheduled._ Only if the pilot decision rule is met, bring the results back and request rollout funding, with scope and timing decided then.
 
 ### LATER, backlog
 - B5 Step Progress Indicator
-- B6 Driver Alert Notifications
+- B6 Driver Alert Notifications (parked driver-reliability bet; needs its own proposal)
 - B9 Compliance Audit Trail Export
 - B10 In-App Coordinator Training
 

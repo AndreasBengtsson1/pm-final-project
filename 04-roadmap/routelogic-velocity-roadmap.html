@@ -80,8 +80,8 @@
   </header>
 
   <section class="strip" aria-label="Strategic context">
-    <div><b>Broader initiative</b><span>Velocity: frontline delivery drivers. Primary metric: time to complete core in-app tasks.</span></div>
-    <div><b>Committed pilot</b><span>One-Click Compliance Checklist for frontline coordinators.</span></div>
+    <div><b>Context (parked)</b><span>Velocity driver reliability is a separate, unfunded bet this quarter.</span></div>
+    <div><b>This quarter's single bet</b><span>One-Click Compliance Checklist for frontline coordinators. Ask: a 4-week, 3-account pilot only.</span></div>
     <div><b>Pilot primary metric</b><span>Median compliance-check time 14.6 min → ≤7.3 min (at least 50% faster).</span></div>
     <div><b>Guardrails</b><span>Record completeness, Manager Compliance CSAT ≥3.9/5, funnel completion.</span></div>
   </section>
@@ -115,8 +115,8 @@
         <ol class="timeline">
           <li><b>Week −2</b><span>Prep: select 3 accounts, instrument events, brief coordinators and managers, feature flag ready.</span></li>
           <li><b>Week 0</b><span>Enable the checklist for pilot accounts; hold out a comparison group where possible.</span></li>
-          <li><b>Weeks 1–4</b><span>Run the pilot, monitor the dashboard weekly. Paid LinkedIn test starts after week 2 within a PM-set cap.</span></li>
-          <li><b>Week 5</b><span>Decision review against the rule below. NEXT / GA (weeks 5–8) only opens on a Ship decision.</span></li>
+          <li><b>Weeks 1–4</b><span>Run the pilot, monitor the dashboard weekly. No paid or public promotion; CS check-ins only.</span></li>
+          <li><b>Week 5</b><span>Decision review against the rule below. Rollout funding is requested only after this review, and only on a Ship decision.</span></li>
         </ol>
       </div>
       <div class="box">
@@ -134,7 +134,6 @@
           <tr><td>Median compliance-check time</td><td>14.6 min</td><td>≤7.3 min</td></tr>
           <tr><td>Compliance funnel completion</td><td>48%</td><td>≥70%</td></tr>
           <tr><td>Coordinator CSAT</td><td>2.8 / 5</td><td>≥3.5 / 5</td></tr>
-          <tr><td>Awareness (recall at week 2)</td><td>n/a</td><td>≥75%</td></tr>
           <tr><td>Trial</td><td>n/a</td><td>≥80%</td></tr>
           <tr><td>Adoption</td><td>n/a</td><td>≥70%</td></tr>
           <tr><td>Guardrail: Manager Compliance CSAT</td><td>3.9 / 5</td><td>≥3.9 / 5 (no regression)</td></tr>
@@ -170,7 +169,7 @@
   ];
   var lanes = [
     { k:"now", t:"Now", w:"Pilot · 4 weeks · 3 accounts" },
-    { k:"next", t:"Next", w:"GA release · weeks 5–8" },
+    { k:"next", t:"Next", w:"Rollout decision gate · week 5 · not funded" },
     { k:"later", t:"Later", w:"Backlog" },
     { k:"cut", t:"Cut", w:"Not pursued" }
   ];
@@ -215,7 +214,7 @@
       });
       if (!list.length) {
         var p = document.createElement("p"); p.className = "empty";
-        p.textContent = (l.k === "next" && !query && !activeQuad) ? "Empty until the pilot decision rule returns Ship." : "No matching items.";
+        p.textContent = (l.k === "next" && !query && !activeQuad) ? "Empty until the pilot results are back and rollout funding is requested." : "No matching items.";
         col.appendChild(p);
       }
       root.appendChild(col);

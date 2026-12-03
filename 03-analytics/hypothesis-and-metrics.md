@@ -2,7 +2,7 @@
 
 ## Finalized product hypothesis
 
-> Based on coordinator baselines (14.6-minute compliance checks against a 3-minute benchmark, 48% funnel completion, 2.8/5 Coordinator Compliance CSAT) and the driver-side research behind Velocity, I believe that giving frontline coordinators a pre-filled, single-flow compliance checklist will reduce median compliance-check completion time by at least 50% (to 7.3 minutes or less, from the 14.6-minute baseline). I will protect compliance-record completeness, Manager Compliance CSAT (at or above 3.9/5) and funnel completion, and make a go/no-go decision after a 4-week, 3-account pilot.
+> Based on coordinator baselines (14.6-minute compliance checks against a 3-minute benchmark, 48% funnel completion, 2.8/5 Coordinator Compliance CSAT), I believe that giving frontline coordinators a pre-filled, single-flow compliance checklist will reduce median compliance-check completion time by at least 50% (to 7.3 minutes or less, from the 14.6-minute baseline). I will protect compliance-record completeness, Manager Compliance CSAT (at or above 3.9/5) and funnel completion, and make a ship/iterate/stop decision after a 4-week, 3-account pilot, before requesting any rollout funding.
 
 ## Success metrics
 
@@ -12,16 +12,13 @@
 | Compliance-check funnel completion | Leading indicator | ≥ 70% (from the 48% baseline) | Shows whether coordinators finish the task in RouteLogic instead of abandoning or bypassing it. |
 | Compliance-record completeness and Manager Compliance CSAT | Guardrail | No decline in completeness; Manager CSAT at or above 3.9/5 | Speed must not produce incomplete records or erode manager trust. |
 
-## Scope correction
+## Scope decision
 
-This file contains two distinct jobs:
-
-1. **Velocity initiative hypothesis:** reduce driver route/task friction and improve operational continuity.
-2. **One-Click Compliance Checklist hypothesis:** reduce compliance-check effort for **frontline coordinators**.
+This quarter's committed hypothesis is the **coordinator One-Click Compliance Checklist**. The driver hypothesis is retained below only as a parked, future bet; it is not funded or measured this quarter.
 
 The 14.6-minute Compliance Check time and 48% funnel completion are coordinator data. They must not be presented as evidence that drivers spend 14.6 minutes completing compliance checks.
 
-## Velocity initiative · driver hypothesis
+## Parked · Velocity driver reliability hypothesis (not this quarter)
 
 - **Role:** Frontline delivery driver
 - **Goal:** Complete stops and record delivery outcomes quickly while keeping access to an accurate route.
@@ -31,7 +28,7 @@ The 14.6-minute Compliance Check time and 48% funnel completion are coordinator 
 - **Decision window:** Run a 4–6 week pilot with a baseline period and representative drivers, including high-risk Android and low-connectivity routes. Require exact numeric thresholds to be agreed before launch.
 - **Driver hypothesis:** If Velocity makes essential driver actions easier to find and preserves route, stop, and proof state through app or connectivity interruptions, more drivers will complete and record daily work in RouteLogic with less time lost to manual workarounds.
 
-## Compliance Checklist · coordinator hypothesis
+## Compliance Checklist · coordinator hypothesis (this quarter's bet)
 
 - **Role:** Frontline coordinator responsible for compliance checks.
 - **Goal:** Complete required compliance records quickly and accurately before or during route operations.

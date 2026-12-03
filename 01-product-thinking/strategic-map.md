@@ -13,6 +13,10 @@ I was positively surprised by how on-point it is in general, the one I would per
 
 > **Purpose:** Connect frontline pain to user, customer, and business outcomes. This map is based on the supplied interview notes, bug reports, and Module 1 problem hook.
 
+## This quarter's single bet
+
+**Coordinator compliance.** Of the opportunities on this map, this quarter commits only to the One-Click Compliance Checklist, a four-week, three-account pilot for frontline coordinators. The driver-focused map below is the broader context and the source of the research. Driver reliability (crashes, offline, sync, uploads) is a separate, parked bet and is not part of this quarter's ask.
+
 ## Strategic challenge
 
 If frontline work remains slow or unreliable, users will keep coordinating outside RouteLogic—weakening adoption, customer value, and renewal confidence while making leaner alternatives more attractive.
@@ -81,4 +85,4 @@ Velocity's stated promise focuses on the speed and discoverability of essential 
 
 Localization appeared in an earlier draft of the problem hook, but was not evidenced in the interview notes or bug reports supplied for this synthesis; it is therefore excluded from this map pending validation.
 
-The driver-focused Velocity strategy is the broader product context, not a claim that every roadmap item serves drivers. The Module 4 roadmap also evaluates a distinct coordinator compliance opportunity and selects the One-Click Compliance Checklist for its focused PRD and pilot.
+The driver-focused Velocity strategy is the broader product context, not a claim that every roadmap item serves drivers. The Module 4 roadmap selects the coordinator One-Click Compliance Checklist as the single committed bet for its PRD and pilot; driver reliability items (e.g. B6 Driver Alert Notifications) are deferred to "Later" and would need their own proposal.

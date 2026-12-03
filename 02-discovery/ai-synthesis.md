@@ -43,6 +43,23 @@
 
 # Product Health & Insights Summary
 
+## How this evidence supports this quarter's bet (coordinator compliance)
+
+The interview notes and bug reports are driver- and dispatcher-centred. They show the *pattern* behind the bet: when a RouteLogic task is slow or unreliable, users leave the product for paper, calls and messaging (e.g. five of seven drivers keep a paper manifest; Diego texts dispatch rather than use a three-screen flow). They are **not** direct evidence about coordinators, and are not used as such.
+
+Coordinator-specific evidence is quantitative:
+
+| Evidence | Value | Source |
+|---|---|---|
+| Median compliance-check time | 14.6 min vs. 3-min benchmark | Coordinator baseline |
+| Funnel completion | 71% at route assignment, 48% at compliance check | Coordinator baseline |
+| Coordinator Compliance CSAT vs. Manager Compliance CSAT | 2.8/5 vs. 3.9/5 | Role-specific survey |
+| Time lost to coordinator workarounds | 31 min per day (all workarounds, not only compliance) | Coordinator baseline |
+
+**Evidence gap, and how the pilot closes it:** no coordinator interviews are in the supplied research, so the *why* behind the 14.6 minutes (re-entry, validation, finding required evidence) is inferred. Before week 0, run a handful of coordinator interviews and a workflow observation on the pilot accounts to confirm where the time goes and to collect workaround examples. If this contradicts the PRD's pre-fill and single-flow assumptions, change the design before launch.
+
+**Parked bet, driver reliability:** the findings below stay valid and are the evidence base for a future, separate driver-reliability proposal. They are not part of this quarter's ask.
+
 > **Scope:** Thematic synthesis of the supplied user interview notes and bug reports. Severity labels follow reported defect ratings where available; interview-derived pain points are categorized by their corresponding reported severity when a matching bug is present.
 
 ## Executive summary

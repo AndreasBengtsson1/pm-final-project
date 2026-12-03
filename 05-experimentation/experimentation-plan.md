@@ -13,7 +13,9 @@ The plan has three safeguards:
 2. **Compare like with like.** Measure a pre-pilot baseline on the same accounts and, where the feature flag allows it, keep a concurrent holdout of coordinators on the existing flow. This separates the checklist's effect from seasonality or account-specific change.
 3. **Agree thresholds before launch.** Ship, iterate and stop criteria are fixed in advance so the result cannot be reinterpreted afterwards.
 
-Scope is coordinators only. Nothing in this experiment is attributed to drivers.
+Scope is coordinators only. Nothing in this experiment is attributed to drivers. The pilot is the whole ask: results are brought back before any rollout funding is requested.
+
+**Pre-pilot (week −2 to 0):** re-measure baselines on the pilot accounts, and run a few coordinator interviews and workflow observations to confirm where the 14.6 minutes goes. No coordinator interviews exist in the current research, so this closes the main evidence gap.
 
 ## What you're testing
 
@@ -29,4 +31,4 @@ Supporting measures (read, not decision-driving): Coordinator Compliance CSAT (t
 
 ## Findings & decision _(after running it)_
 
-_Not yet run._ The pilot has not started, so no results are claimed. After the 4-week window, record here: measured baselines, observed medians and confidence intervals for each metric, guardrail outcomes, the decision (ship, iterate or stop) and the reasoning.
+_Not yet run._ The pilot has not started, so no results are claimed. After the 4-week window, record here: measured baselines, observed medians and confidence intervals for each metric, guardrail outcomes, the decision (ship, iterate or stop) and the reasoning. The decision becomes the basis for a separate rollout funding request; a "ship" result does not itself authorize rollout.
