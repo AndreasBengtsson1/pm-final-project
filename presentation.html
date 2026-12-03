@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic, Product Management Foundations Final Project</title>
+<style>
+:root{--bg:#07162C;--fg:#fff;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045);--acc:#22d3ee;--col:#22d3ee}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--bg)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Saans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,.09),transparent 60%);pointer-events:none;z-index:0}
+a{color:var(--acc)}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+.slide{position:relative;z-index:1;height:100vh;min-height:560px;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:56px 72px 64px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.slide:first-of-type{border-top:0}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--col)}
+.slide>.inner{width:100%;max-width:1180px;margin:auto}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--col);margin-bottom:10px}
+.slide h2{font-size:clamp(26px,3.4vw,42px);font-weight:800;line-height:1.1;margin-bottom:22px}
+.lede{color:var(--muted);font-size:18px;max-width:760px;margin:0 0 28px}
+.cols{column-width:460px;column-gap:40px}
+.blk{break-inside:avoid;margin:0 0 18px;padding:16px 20px;background:var(--card);border:1px solid color-mix(in srgb,var(--col) 35%,transparent);border-radius:14px}
+.blk.flat{break-inside:auto}
+h3{font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--col);margin:0 0 10px}
+.slide p{margin:0 0 9px;font-size:15px}
+.slide ul,.slide ol{margin:0 0 9px;padding-left:20px;font-size:15px}
+.slide li{margin-bottom:6px}
+.slide li:last-child,.slide p:last-child{margin-bottom:0}
+.q{color:var(--col);font-weight:800}
+.big{font-size:19px!important;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 12%,transparent)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-weight:800}
+/* title */
+.title{text-align:center;--col:#22d3ee}
+.title .inner{text-align:center}
+.badge{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:7px 16px;margin-bottom:26px}
+.title h1{font-size:clamp(52px,9vw,112px);font-weight:900;line-height:1.02;margin-bottom:22px;background:linear-gradient(135deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{font-size:20px;color:var(--muted);margin-bottom:30px}
+.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:800;font-size:15px}
+/* intro */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{padding:18px 20px;background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;background-image:linear-gradient(135deg,color-mix(in srgb,var(--col) 18%,transparent),transparent 75%)}
+.mod .n{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--col);margin-bottom:4px}
+.mod .t{font-size:18px;font-weight:800}
+.in-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.in-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;padding:24px 26px}
+.in-card p{font-size:17px;font-weight:600}
+.in-label{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--col);margin-bottom:10px}
+.end{text-align:center;color:var(--muted);font-size:20px}
+.nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px}
+.nav button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer}
+.nav button.on{background:var(--acc);transform:scale(1.4)}
+.count{position:fixed;left:24px;bottom:14px;z-index:5;font-size:12px;color:var(--muted)}
+@media(max-width:800px){.slide{padding:40px 24px 56px;height:auto;min-height:100vh}.mods,.in-grid{grid-template-columns:1fr}.nav{display:none}html{scroll-snap-type:none}}
+@media print{html{scroll-snap-type:none}.slide{height:auto;break-after:page}.nav,.count{display:none}}
+</style>
+</head>
+<body>
+
+<section class="slide title"><div class="inner"><span class="badge">Product Management Foundations &middot; Final Project</span><h1>RouteLogic</h1><p class="who">Andreas Bengtsson</p><a class="cta" href="https://github.com/AndreasBengtsson1/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a></div></section>
+
+<section class="slide"><div class="inner"><div class="eyebrow">The product</div><h2>From problem to launch</h2><p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
+<div class="mods">
+<div class="mod" style="--col:#34d399"><div class="n">1 &middot; Module 1</div><div class="t">Problem Hook &amp; Value Proposition</div></div>
+<div class="mod" style="--col:#34d399"><div class="n">1 &middot; Module 3</div><div class="t">Data-Backed Hypothesis</div></div>
+<div class="mod" style="--col:#22d3ee"><div class="n">2 &middot; Module 2</div><div class="t">Competitive Analysis &amp; Journey Map</div></div>
+<div class="mod" style="--col:#60a5fa"><div class="n">3 &middot; Module 4</div><div class="t">Roadmap, PRD &amp; Prototype</div></div>
+<div class="mod" style="--col:#3b82f6"><div class="n">4 &middot; Module 5</div><div class="t">Experimentation Plan</div></div>
+<div class="mod" style="--col:#818cf8"><div class="n">5 &middot; Module 6</div><div class="t">GTM Launch Plan &amp; Success Dashboard</div></div>
+</div></div></section>
+
+<!-- Module 1 -->
+<section class="slide" style="--col:#34d399"><div class="inner"><div class="eyebrow">1 &middot; Module 1</div><h2>Problem Hook &amp; Value Proposition</h2><div class="cols">
+<div class="blk"><h3>Responses</h3>
+<p class="q">Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):</p><p>RouteLogic</p>
+<p class="q">Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:</p><p>Frontline teams keep moving daily operations to paper, calls, messaging apps and spreadsheets, or shift to leaner competitors. That erodes adoption and the value existing customers see, and puts enterprise renewals at risk. This quarter's bet addresses the coordinator slice of that risk: compliance checks.</p></div>
+<div class="blk"><p class="q">Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn't serving them?:</p><p>A frontline coordinator has to complete a compliance check before or during dispatch. It takes a median of 14.6 minutes against a 3-minute benchmark, only 48% of coordinators who reach it finish it in RouteLogic (down from 71% at route assignment), and coordinators lose 31 minutes a day to workarounds in total. They fall back to spreadsheets and messaging threads, re-entering and re-checking information RouteLogic already holds.</p></div>
+<div class="blk"><p class="q">Problem hook, summarize the business risk and user pain into one urgent sentence.:</p><p>Coordinators take 14.6 minutes to complete a compliance check and more than half never finish it in RouteLogic, so compliance work moves to spreadsheets and messaging and weakens the record managers rely on, in renewal-sensitive accounts.</p>
+<p class="q">Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:</p><p>For frontline coordinators, the One-Click Compliance Checklist (a Velocity pilot) pre-fills known values and shows only the required checks in one validated flow, so a complete compliance record takes about half the time. It is urgent because the gap is measurable today, a four-week pilot can prove or kill it cheaply, and the result decides whether to ask for rollout funding.</p></div>
+</div></div></section>
+
+<section class="slide" style="--col:#34d399"><div class="inner"><div class="eyebrow">1 &middot; Module 1</div><h2>Problem Hook &amp; Value Proposition</h2><div class="cols">
+<div class="blk"><h3>The one bet this quarter</h3><ul>
+<li><strong>User:</strong> Frontline coordinator responsible for compliance checks.</li>
+<li><strong>Problem:</strong> Slow, frequently abandoned compliance checks.</li>
+<li><strong>Bet:</strong> A pre-filled, single-flow checklist cuts median completion time by at least 50% (14.6 to 7.3 minutes or less) without lowering record completeness or manager confidence.</li>
+<li><strong>Ask:</strong> Fund a four-week, three-account pilot only. Rollout funding is requested after the results are back.</li>
+<li><strong>Parked, not abandoned:</strong> Driver reliability (crashes, offline, sync, photo upload). It is real and evidenced (see `02-discovery/ai-synthesis.md`), but it is a separate bet with its own owner and ask, and is not part of this quarter's commitment.</li></ul></div>
+<div class="blk"><h3>Cold-read your own hook</h3>
+<p class="q">Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:</p><p>Yes. The risk threatens RouteLogic's market position and renewals, and the proposed way forward is concrete and actionable.</p>
+<p class="q">Is the moment of misery a systemic problem or just an edge case?:</p><p>Systemic problem</p>
+<p class="q">Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:</p><p>Yes</p></div>
+</div></div></section>
+
+<!-- Module 3 -->
+<section class="slide" style="--col:#34d399"><div class="inner"><div class="eyebrow">1 &middot; Module 3</div><h2>Data-Backed Hypothesis</h2><div class="cols">
+<div class="blk flat"><h3>Success metrics</h3>
+<table><thead><tr><th>Metric</th><th>Type</th><th>Target</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Median compliance-check completion time (start to successful submit)</td><td>North-star</td><td>≤ 7.3 min (≥ 50% reduction from the 14.6-minute baseline)</td><td>Directly measures the coordinator's moment of misery.</td></tr>
+<tr><td>Compliance-check funnel completion</td><td>Leading indicator</td><td>≥ 70% (from the 48% baseline)</td><td>Shows whether coordinators finish the task in RouteLogic instead of abandoning or bypassing it.</td></tr>
+<tr><td>Compliance-record completeness and Manager Compliance CSAT</td><td>Guardrail</td><td>No decline in completeness; Manager CSAT at or above 3.9/5</td><td>Speed must not produce incomplete records or erode manager trust.</td></tr></tbody></table></div>
+<div class="blk"><h3>Scope decision</h3>
+<p>This quarter's committed hypothesis is the <strong>coordinator One-Click Compliance Checklist</strong>. The driver hypothesis is retained below only as a parked, future bet; it is not funded or measured this quarter.</p>
+<p>The 14.6-minute Compliance Check time and 48% funnel completion are coordinator data. They must not be presented as evidence that drivers spend 14.6 minutes completing compliance checks.</p></div>
+</div></div></section>
+
+<section class="slide" style="--col:#a78bfa"><div class="inner"><div class="eyebrow">1 &middot; Module 3</div><h2>Parked · Velocity driver reliability hypothesis (not this quarter)</h2>
+<div class="blk flat"><ul>
+<li><strong>Role:</strong> Frontline delivery driver</li>
+<li><strong>Goal:</strong> Complete stops and record delivery outcomes quickly while keeping access to an accurate route.</li>
+<li><strong>Friction / moment of misery:</strong> During a shift, essential actions are buried or take too many steps. The app can crash on Android 12/13 on routes with more than roughly 40 stops, lose offline route access, lag on route changes, or fail photo uploads. This can force paper manifests, screenshots, calls, texts, and manual route overrides.</li>
+<li><strong>Primary success metric:</strong> Median time to complete core in-app driver tasks — especially opening a route and recording a stop outcome — without an off-platform workaround.</li>
+<li><strong>Guardrail:</strong> Successful route completion rate, especially for Android 12/13 routes with more than 40 stops and low-connectivity conditions. It must not decline as task speed improves.</li>
+<li><strong>Decision window:</strong> Run a 4–6 week pilot with a baseline period and representative drivers, including high-risk Android and low-connectivity routes. Require exact numeric thresholds to be agreed before launch.</li>
+<li><strong>Driver hypothesis:</strong> If Velocity makes essential driver actions easier to find and preserves route, stop, and proof state through app or connectivity interruptions, more drivers will complete and record daily work in RouteLogic with less time lost to manual workarounds.</li></ul></div></div></section>
+
+<section class="slide" style="--col:#34d399"><div class="inner"><div class="eyebrow">1 &middot; Module 3</div><h2>Compliance Checklist · coordinator hypothesis (this quarter's bet)</h2>
+<div class="blk flat"><ul>
+<li><strong>Role:</strong> Frontline coordinator responsible for compliance checks.</li>
+<li><strong>Goal:</strong> Complete required compliance records quickly and accurately before or during route operations.</li>
+<li><strong>Friction / moment of misery:</strong> Coordinator baselines show compliance checks taking 14.6 minutes against a 3-minute benchmark, with completion falling from 71% at route assignment to 48% at compliance checks. Coordinators lose time repeatedly finding, entering, correcting, or validating required information.</li>
+<li><strong>Primary success metric:</strong> Median elapsed time from starting to successfully submitting a compliance check.</li>
+<li><strong>Proposed target:</strong> From the 14.6-minute baseline, reduce median completion time to 7.3 minutes or less — at least 50% improvement.</li>
+<li><strong>Supporting behavior metric:</strong> Improve the compliance-check funnel completion rate from 48% to at least 70%.</li>
+<li><strong>Supporting experience metric:</strong> Improve Coordinator Compliance CSAT from 2.8/5 to at least 3.5/5.</li>
+<li><strong>Quality guardrails:</strong></li>
+<li>Compliance-record completeness must not decline.</li>
+<li>Manager Compliance CSAT must remain at or above 3.9/5.</li>
+<li>Compliance-check funnel completion must not regress.</li>
+<li><strong>Decision window:</strong> Run a comparable baseline and 4-week pilot across three representative accounts. Keep baselines role-specific and event definitions consistent.</li>
+<li><strong>Coordinator hypothesis:</strong> If RouteLogic pre-fills reliable known values and presents coordinators with only the required checks in one validated flow, coordinators can reduce median completion time by at least 50% (to 7.3 minutes or less from the 14.6-minute baseline) while keeping records complete and managers confident.</li></ul></div></div></section>
+
+<section class="slide" style="--col:#34d399"><div class="inner"><div class="eyebrow">1 &middot; Module 3</div><h2>Measurement caveats</h2>
+<div class="blk flat"><ul class="big">
+<li>The 31-minute daily workaround figure covers all coordinator workarounds; track compliance-check workarounds separately.</li>
+<li>Compliance baselines must be segmented by coordinator role rather than combined with driver or manager behavior.</li>
+<li>The 48% funnel and 14.6-minute workflow time require consistent event definitions.</li>
+<li>Do not attribute compliance metrics to drivers unless a driver workflow is separately observed and instrumented.</li></ul></div></div></section>
+
+<!-- Module 2 -->
+<section class="slide" style="--col:#22d3ee"><div class="inner"><div class="eyebrow">2 &middot; Module 2</div><h2>Competitive Analysis &amp; Journey Map</h2>
+<div class="blk flat"><h3>Competitive landscape</h3>
+<p>The research names no specific competitor, so none is invented here. The evidence supports three alternatives a RouteLogic customer can choose:</p>
+<table><thead><tr><th>Alternative</th><th>Evidence</th><th>Where it beats RouteLogic today</th><th>Where RouteLogic can win</th></tr></thead><tbody>
+<tr><td><strong>Leaner, routing-focused competitor</strong></td><td>UXR-04: an enterprise ops manager is "evaluating a leaner competitor that just does routing well"</td><td>Simplicity and speed of core tasks; fast onboarding</td><td>Depth of admin and reporting (UXR-10: "genuinely powerful, that's why we bought it"), once the frontline experience is fixed</td></tr>
+<tr><td><strong>Manual workarounds</strong> (paper, screenshots, WhatsApp, calls, texts)</td><td>UXR-02, UXR-06, UXR-12: 5 of 7 drivers keep a paper manifest</td><td>Always available, no learning curve, works offline</td><td>One trusted record of route, stop and proof (see the future-state journey)</td></tr>
+<tr><td><strong>Status quo</strong></td><td>UXR-10: driver experience "dragging down adoption", renewal at risk</td><td>No switching cost</td><td>Renewal confidence once core actions are fast and dependable</td></tr></tbody></table>
+<p><strong>Positioning takeaway:</strong> RouteLogic does not need to out-feature a leaner competitor. It must make the few high-frequency actions as fast as a focused tool while keeping its reporting depth.</p></div></div></section>
+
+<section class="slide" style="--col:#22d3ee"><div class="inner"><div class="eyebrow">2 &middot; Module 2</div><h2>Responses: this quarter's bet (coordinator compliance)</h2>
+<div class="blk flat"><ul>
+<li><strong>Role:</strong> Frontline coordinator responsible for compliance checks.</li>
+<li><strong>Goal:</strong> Complete required compliance records quickly and accurately before or during route operations.</li>
+<li><strong>Friction:</strong> Compliance checks take a median 14.6 minutes against a 3-minute benchmark, and only 48% of coordinators who reach the check finish it (71% complete route assignment).</li>
+<li><strong>External tools:</strong> Spreadsheets and messaging threads (hypothesised; to be confirmed by pre-pilot coordinator interviews). Coordinators lose 31 minutes a day to workarounds overall.</li>
+<li><strong>Core frustration:</strong> Re-finding and re-entering information RouteLogic already holds, then abandoning or bypassing the check. This is inferred from the baselines, not yet observed.</li>
+<li><strong>Evidence:</strong> Measured baselines only (14.6 min, 48%, 2.8/5 Coordinator CSAT vs. 3.9/5 Manager CSAT). No coordinator quotes exist yet; the pilot's week −2 interviews will add them.</li>
+<li><strong>Journey map:</strong> [Coordinator compliance journey](./coordinator-compliance-journey.md)</li></ul></div></div></section>
+
+<section class="slide" style="--col:#a78bfa"><div class="inner"><div class="eyebrow">2 &middot; Module 2</div><h2>Responses: parked driver-reliability bet (not funded this quarter)</h2><div class="cols">
+<div class="blk"><ul>
+<li><strong>Role, who are you solving for? (the specific user segment or profile):</strong> Frontline delivery driver</li>
+<li><strong>Goal, what is this user ultimately trying to achieve?:</strong> Complete stops and record delivery outcomes quickly while keeping access to an accurate route.</li>
+<li><strong>Friction, the main barrier (moment of misery) stopping them from succeeding:</strong> During a shift, essential actions are buried or take too many steps, while the app can crash on Android 12/13 on routes with more than about 40 stops, fail offline, lag on route changes, and silently fail to upload delivery photos. Route recommendations can also miss closures and local access constraints, so drivers lose time and confidence - and fall back to paper, screenshots, calls or texts, and manual route overrides.</li></ul></div>
+<div class="blk"><ul>
+<li><strong>External tools, the outside platforms or tools the user is forced to use:</strong> Paper manifest or screenshots to preserve the route; phone calls or texts to dispatch for route details or delivery updates; WhatsApp for coordination; personal knowledge to override inaccurate route recommendations.</li>
+<li><strong>The process, the 3 to 5 manual steps the user takes to get the job done:</strong></li></ul>
+<p>1. Screenshot the stop list or keep a paper manifest as a backup.</p>
+<p>2. Check the backup when the app crashes or loses connectivity.</p>
+<p>3. Call or text dispatch if stops are missing or a route change has not appeared.</p>
+<p>4. Manually adjust the route around closures or access constraints.</p>
+<p>5. Text dispatch about a delivery when the in-app flow or photo upload is too cumbersome or unreliable.</p></div>
+<div class="blk"><ul>
+<li><strong>Core frustration, the exact moment the process feels most “broken”:</strong> Mid-route, the driver can lose access to the remaining stops—especially when the app crashes on a long Android route or cannot load stops offline. They then have to piece the route back together from a backup or ask dispatch for the information, costing time and disrupting deliveries.</li>
+<li><strong>The evidence, a specific quote or behavior from the research that proves this:</strong> Diego said, “I’ve started just texting my dispatcher instead” because marking a stop delivered takes three screens. Elena reported that after the app crashed mid-route, she had to call the office to have her remaining stops read to her, costing “Twenty minutes.” A rural driver said, “I screenshot my route every morning as a backup,” and five of seven drivers said they keep a paper manifest “just in case the app dies.” The bug report specifies that on Android 12/13, routes with more than about 40 stops can trigger a crash that loses the remaining route.</li>
+<li><strong>Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):</strong> <a href="https://github.com/AndreasBengtsson1/pm-final-project/blob/main/02-discovery/velocity_future_state_journey.md" target="_blank" rel="noopener">https://github.com/AndreasBengtsson1/pm-final-project/blob/main/02-discovery/velocity_future_state_journey.md</a></li></ul></div>
+</div></div></section>
+
+<!-- Module 4 -->
+<section class="slide" style="--col:#60a5fa"><div class="inner"><div class="eyebrow">3 &middot; Module 4</div><h2>Roadmap, PRD &amp; Prototype</h2><div class="cols">
+<div class="blk"><h3>Feature Roadmap, Module 4 · RouteLogic</h3><p><strong>Team:</strong> 2 engineers + 1 designer + 1 CS lead</p></div>
+<div class="blk"><h3>The ask</h3><p><strong>Fund a four-week, three-account pilot of the One-Click Compliance Checklist, and nothing more this quarter.</strong> No rollout, GA or paid-awareness funding is requested now. Results come back at the end of week 4 (review in week 5), and rollout funding is requested only if the ship criteria below are met.</p></div>
+<div class="blk"><h3>Strategic context: parked driver-focused Velocity initiative</h3>
+<p>The quarter's single bet is coordinator compliance. The driver context below explains where the broader Velocity work comes from; it is not funded this quarter.</p><ul>
+<li><strong>Broader Initiative Persona:</strong> Frontline delivery driver</li>
+<li><strong>Broader Initiative Primary Metric:</strong> Median time to complete core in-app tasks — open the route and record delivery outcomes</li>
+<li><strong>Broader Initiative Moment of Misery:</strong> The app crashes or loses connectivity mid-route, or essential actions require too many steps, forcing drivers to use paper, screenshots, calls, or texts</li>
+<li><strong>Broader Initiative Guardrail:</strong> Successful route completion rate, especially on Android 12/13 for routes with more than 40 stops</li></ul></div>
+<div class="blk"><h3>Scope and evidence boundary</h3><p>This roadmap scores opportunities for both roles, but commits only to the <strong>One-Click Compliance Checklist for coordinators</strong>. The compliance baselines (14.6 minutes and 48% completion) are coordinator-only measures with consistent event definitions; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails.</p></div>
+</div></div></section>
+
+<section class="slide" style="--col:#60a5fa"><div class="inner"><div class="eyebrow">3 &middot; Module 4</div><h2>Scoring</h2>
+<table><thead><tr><th>Feature</th><th>Value</th><th>Effort</th><th>Quadrant</th><th>Decision</th><th>Rationale</th></tr></thead><tbody>
+<tr><td>B1 One-Click Compliance Checklist</td><td>4</td><td>3</td><td>Major Project</td><td>Now</td><td>Directly addresses the coordinator compliance workflow: pre-fill known data and test against the 14.6-minute and 48% coordinator baselines; protect record completeness.</td></tr>
+<tr><td>B2 Smart Daily Report Auto-Fill</td><td>2</td><td>4</td><td>Time Sinker</td><td>Cut</td><td>Reporting is a separate coordinator workflow and does not address the anchored compliance funnel. Reliable AI autofill is too costly for this pilot.</td></tr>
+<tr><td>B3 Shift Handoff Wizard</td><td>2</td><td>3</td><td>Time Sinker</td><td>Cut</td><td>Useful handoff effort is not the same job as compliance-check completion and lacks a direct quality guardrail.</td></tr>
+<tr><td>B4 Mobile-First Coordinator Dashboard</td><td>1</td><td>4</td><td>Time Sinker</td><td>Cut</td><td>It serves coordinators, but it broadens the scope from the focused compliance workflow and is costly for a first pilot.</td></tr>
+<tr><td>B5 Step Progress Indicator</td><td>1</td><td>1</td><td>Fill-In</td><td>Later</td><td>Low effort, but it does not itself reduce checklist duration or validate compliance completeness.</td></tr>
+<tr><td>B6 Driver Alert Notifications</td><td>3</td><td>3</td><td>Major Project</td><td>Later</td><td>Alerts address stale route changes and would be a separate driver reliability proposal. Validate against route-change and route-completion evidence before pilot placement.</td></tr>
+<tr><td>B7 Contextual AI ETA Display</td><td>1</td><td>3</td><td>Time Sinker</td><td>Cut</td><td>Inline ETA is weakly tied to the compliance moment and the 11% adoption signal warns against pilot capacity here.</td></tr>
+<tr><td>B8 Fleet Analytics Manager View</td><td>1</td><td>4</td><td>Time Sinker</td><td>Cut</td><td>Manager reporting does not reduce coordinator checklist effort and can follow after the workflow is validated.</td></tr>
+<tr><td>B9 Compliance Audit Trail Export</td><td>1</td><td>2</td><td>Fill-In</td><td>Later</td><td>Audit export is valuable after the core checklist creates complete, trustworthy records.</td></tr>
+<tr><td>B10 In-App Coordinator Training</td><td>1</td><td>2</td><td>Fill-In</td><td>Later</td><td>Training may support adoption, but it should follow evidence that the workflow itself is simpler.</td></tr></tbody></table></div></section>
+
+<section class="slide" style="--col:#60a5fa"><div class="inner"><div class="eyebrow">3 &middot; Module 4</div><h2>NOW, Pilot (4 weeks, 3 accounts)</h2><div class="cols">
+<div class="blk"><ul><li><strong>B1 One-Click Compliance Checklist</strong> — A coordinator-first pilot that pre-fills reliable RouteLogic data, presents only the required checks, validates evidence, and completes the workflow in one focused flow.</li></ul>
+<p><strong>Persona:</strong> Frontline coordinator responsible for compliance checks</p>
+<p><strong>Moment of misery:</strong> The coordinator must repeatedly enter or verify compliance information in a time-consuming workflow. The 14.6-minute duration and 48% funnel completion show that many checks are slow or abandoned.</p>
+<p><strong>Primary metric:</strong> Median compliance-check completion time, from start to successful submission. From the 14.6-minute coordinator baseline, target ≤7.3 minutes (at least 50% reduction).</p>
+<p><strong>Guardrails:</strong> Compliance-record completeness, manager compliance CSAT, and compliance-check funnel completion must not regress.</p></div>
+<div class="blk"><h3>NEXT, rollout decision gate (week 5)</h3><ul><li><em>Not funded or scheduled.</em> Only if the pilot decision rule is met, bring the results back and request rollout funding, with scope and timing decided then.</li></ul></div>
+<div class="blk"><h3>LATER, backlog</h3><ul><li>B5 Step Progress Indicator</li><li>B6 Driver Alert Notifications (parked driver-reliability bet; needs its own proposal)</li><li>B9 Compliance Audit Trail Export</li><li>B10 In-App Coordinator Training</li></ul></div>
+<div class="blk"><h3>✂ Cut List</h3><ul><li>B2 Smart Daily Report Auto-Fill</li><li>B3 Shift Handoff Wizard</li><li>B4 Mobile-First Coordinator Dashboard</li><li>B7 Contextual AI ETA Display</li><li>B8 Fleet Analytics Manager View</li></ul></div>
+</div></div></section>
+
+<section class="slide" style="--col:#60a5fa"><div class="inner"><div class="eyebrow">3 &middot; Module 4</div><h2>Pilot decision rule</h2><div class="blk flat"><ul class="big">
+<li><strong>Ship:</strong> Median compliance-check time improves by at least 50%, coordinator workaround time decreases materially, funnel completion does not regress, Manager Compliance CSAT remains at or above 3.9/5, and record completeness does not decline.</li>
+<li><strong>Iterate:</strong> Time or workaround effort improves, but funnel completion, manager confidence, or record completeness regresses.</li>
+<li><strong>Stop or redesign:</strong> No meaningful improvement appears or compliance-record completeness or manager confidence declines.</li></ul></div></div></section>
+
+<!-- Module 5 -->
+<section class="slide" style="--col:#3b82f6"><div class="inner"><div class="eyebrow">4 &middot; Module 5</div><h2>Experimentation Plan</h2><div class="cols">
+<div class="blk"><h3>Overview</h3><p>Before committing to a full release, validate the One-Click Compliance Checklist in a <strong>4-week controlled pilot across 3 representative accounts</strong>. The pilot tests one bet: a guided, pre-filled, single-flow checklist lets frontline coordinators submit compliance checks much faster, without lowering record quality or manager confidence.</p><p>The plan has three safeguards:</p>
+<p>1. <strong>Anchor on known baselines.</strong> 14.6-minute median completion time, 48% funnel completion and 2.8/5 Coordinator CSAT, all coordinator-only. Re-measure them on the pilot accounts in the pre-pilot period to confirm the comparison is like for like.</p>
+<p>2. <strong>Compare like with like.</strong> Measure a pre-pilot baseline on the same accounts and, where the feature flag allows it, keep a concurrent holdout of coordinators on the existing flow. This separates the checklist's effect from seasonality or account-specific change.</p>
+<p>3. <strong>Agree thresholds before launch.</strong> Ship, iterate and stop criteria are fixed in advance so the result cannot be reinterpreted afterwards.</p></div>
+<div class="blk"><p>Scope is coordinators only. Nothing in this experiment is attributed to drivers. The pilot is the whole ask: results are brought back before any rollout funding is requested.</p>
+<p><strong>Pre-pilot (week −2 to 0):</strong> re-measure baselines on the pilot accounts, and run a few coordinator interviews and workflow observations to confirm where the 14.6 minutes goes. No coordinator interviews exist in the current research, so this closes the main evidence gap.</p></div>
+</div></div></section>
+
+<section class="slide" style="--col:#3b82f6"><div class="inner"><div class="eyebrow">4 &middot; Module 5</div><h2>What you're testing</h2>
+<table><thead><tr><th style="width:20%">Element</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Hypothesis under test</td><td>If RouteLogic pre-fills reliable known values and shows coordinators only the checks required for the assignment in one validated flow, median compliance-check completion time falls by at least 50% (to 7.3 minutes or less from the 14.6-minute baseline), while compliance records stay complete and managers stay confident.</td></tr>
+<tr><td>Experiment design (A/B, etc.)</td><td>Controlled pilot, 4 weeks, 3 representative accounts, behind a feature flag. Pre-pilot baseline period on the same accounts, plus a concurrent holdout group on the current flow where account size allows (fallback: comparable pre/post cohorts). Sample size and minimum detectable effect are set from the observed baseline variance before launch. Instrumentation required: start, submit, validation-failure, draft-save, and sync-status events, segmented by coordinator role.</td></tr>
+<tr><td>Primary metric</td><td>Median elapsed time from starting a compliance check to successfully submitting it.</td></tr>
+<tr><td>Guardrail metric</td><td>(1) Compliance-record completeness must not decline from the pre-pilot baseline. (2) Manager Compliance CSAT stays at or above 3.9/5. (3) Compliance-check funnel completion does not regress from the pre-pilot baseline.</td></tr>
+<tr><td>Decision rule (ship / kill / pivot)</td><td><strong>Ship:</strong> median time improves by at least 50%, coordinator workaround time falls materially, funnel completion does not regress, Manager Compliance CSAT is at or above 3.9/5, and record completeness does not decline. <strong>Iterate (pivot):</strong> time or workaround effort improves, but funnel completion, manager confidence or record completeness regresses, so fix the flow and re-test. <strong>Stop or redesign (kill):</strong> no meaningful time or workaround improvement, or record completeness or manager confidence declines.</td></tr></tbody></table>
+<p>Supporting measures (read, not decision-driving): Coordinator Compliance CSAT (target ≥ 3.5/5 versus the 2.8/5 baseline), funnel completion (target ≥ 70% versus 48%), coordinator workaround time versus the 31-minute daily baseline, validation-failure rate, and sync-failed submission rate.</p></div></section>
+
+<section class="slide" style="--col:#3b82f6"><div class="inner"><div class="eyebrow">4 &middot; Module 5</div><h2>Findings &amp; decision <em>(after running it)</em></h2><div class="blk flat"><p class="big"><em>Not yet run.</em> The pilot has not started, so no results are claimed. After the 4-week window, record here: measured baselines, observed medians and confidence intervals for each metric, guardrail outcomes, the decision (ship, iterate or stop) and the reasoning. The decision becomes the basis for a separate rollout funding request; a "ship" result does not itself authorize rollout.</p></div></div></section>
+
+<!-- Module 6 -->
+<section class="slide" style="--col:#818cf8"><div class="inner"><div class="eyebrow">5 &middot; Module 6</div><h2>Go-to-market summary</h2><div class="blk flat">
+<p class="big"><strong>Launch tier S (pilot-only, quiet launch); goal: adoption in three pilot accounts.</strong> RouteLogic will enable the One-Click Compliance Checklist behind a feature flag for the coordinators and managers in three pilot accounts, introduced by the customer-success lead through one in-app entry point and a short direct message. There is no paid, public or multi-channel awareness work before the value is proven. The goal is that pilot coordinators use the checklist instead of spreadsheets and messaging workarounds, so the experiment measures real behavior. Adoption is judged by the share of compliance checks started in the checklist. Any broader launch is a separate request, made only after the Module 5 pilot decision rule is met.</p></div></div></section>
+
+<section class="slide" style="--col:#818cf8"><div class="inner"><div class="eyebrow">5 &middot; Module 6</div><h2>Success dashboard</h2>
+<table><thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Measurement window</th></tr></thead><tbody>
+<tr><td>Trial: pilot coordinators who open the checklist at least once</td><td>0% (new feature)</td><td>≥ 80%</td><td>Weeks 1–4 of pilot</td></tr>
+<tr><td>Share of compliance checks started in the checklist (adoption)</td><td>0% (new feature)</td><td>≥ 70% by week 4</td><td>Weeks 1–4 of pilot</td></tr>
+<tr><td>Median compliance-check completion time</td><td>14.6 min</td><td>≤ 7.3 min (≥ 50% reduction)</td><td>4-week pilot vs. pre-pilot baseline</td></tr>
+<tr><td>Compliance-check funnel completion</td><td>48%</td><td>≥ 70% (+22 pts)</td><td>4-week pilot vs. pre-pilot baseline</td></tr>
+<tr><td>Coordinator Compliance CSAT</td><td>2.8 / 5</td><td>≥ 3.5 / 5 (closing most of the gap to the 3.9 manager score)</td><td>Post-pilot survey, week 4</td></tr>
+<tr><td>Guardrail: compliance-record completeness</td><td>Pre-pilot audit</td><td>No decline</td><td>4-week pilot</td></tr>
+<tr><td>Guardrail: Manager Compliance CSAT</td><td>3.9 / 5</td><td>≥ 3.9 / 5</td><td>Post-pilot survey, week 4</td></tr></tbody></table></div></section>
+
+<section class="slide" style="--col:#818cf8"><div class="inner"><div class="eyebrow">5 &middot; Module 6</div><h2>Launch plan</h2><div class="cols">
+<div class="blk flat"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<tr><td>Feature</td><td>One-Click Compliance Checklist (focused pilot within the Velocity initiative)</td></tr>
+<tr><td>Goal</td><td>Adoption in pilot accounts (no awareness campaign)</td></tr>
+<tr><td>Launch tier</td><td>S, pilot-only</td></tr></tbody></table></div>
+<div class="blk"><h3>Goal &amp; Audience</h3><ul>
+<li><strong>Goal:</strong> Pilot-account coordinators complete compliance checks in the guided in-product flow instead of spreadsheet and messaging workarounds, so the pilot produces a clean read on the Module 5 metrics.</li>
+<li><strong>Target audience:</strong> Frontline coordinators who complete compliance checks (primary users), and the managers who review those records (secondary: approval and trust). Scope is the three pilot accounts; drivers are out of scope.</li></ul></div>
+<div class="blk"><h3>Launch Tier</h3><ul><li><strong>S, pilot-only.</strong> The feature is unproven, so communication stays limited to the three pilot accounts and no paid or public tactic is used. The pilot's job is to prove the 14.6-to-7.3-minute improvement and the guardrails; tier and spend can be revisited in the rollout request if the pilot succeeds.</li></ul></div>
+<div class="blk"><h3>Channels</h3>
+<p>1. <strong>Owned: in-app announcement and checklist entry point, plus one email to pilot account admins and managers.</strong> Message: "Complete compliance checks in one guided flow", with a link to a 2-minute walkthrough.</p>
+<p>2. <strong>Customer-success-led conversation in each pilot account</strong> at kickoff and at mid-pilot, which doubles as qualitative feedback.</p>
+<p>3. <strong>Not in this pilot:</strong> paid channels (e.g. LinkedIn), release-note campaigns, broad earned stories and peer-proof content. These are reconsidered after the pilot decision.</p></div>
+</div></div></section>
+
+<section class="slide" style="--col:#818cf8"><div class="inner"><div class="eyebrow">5 &middot; Module 6</div><h2>Enablement &amp; Assets</h2><div class="cols">
+<div class="blk"><ul>
+<li>One-page coordinator quick-start guide and a 2-minute walkthrough video (re-recorded on the real build; the current prototype uses sample data only).</li>
+<li>Manager one-pager explaining pre-fill, required-evidence enforcement, and draft / submitted / sync-failed states, so record quality is not in doubt.</li>
+<li>CS talk track and FAQ: what is pre-filled, what is still required, what happens on sync failure.</li>
+<li>In-app announcement copy and email template.</li>
+<li>Messaging rule: cite 14.6 minutes and 48% as the starting baselines, never as results. Report measured outcomes only after the pilot.</li></ul></div>
+<div class="blk"><h3>Ownership, Budget &amp; Timeline</h3><ul>
+<li><strong>Ownership &amp; budget:</strong> PM owns the plan, messaging and metrics; CS lead owns pilot-account communications, enablement and feedback; designer owns the in-app entry point and assets; the 2 engineers own instrumentation and the feature flag. Budget: internal team time only; no paid media spend.</li>
+<li><strong>Timeline:</strong> Week −2: re-measure baselines on pilot accounts, run coordinator interviews, finish assets, train CS. Week 0: enable for the three pilot accounts. Weeks 1–4: run the pilot with CS check-ins. Week 5: review results and decide; rollout funding is requested only after this review.</li></ul></div>
+</div></div></section>
+
+<section class="slide" style="--col:#818cf8"><div class="inner"><div class="eyebrow">5 &middot; Module 6</div><h2>Success Metrics</h2><div class="blk flat"><ul class="big">
+<li><strong>Metrics:</strong> See the dashboard above. Trial (opened the checklist) and adoption (share of checks started in it). Outcome: median start-to-submit time, funnel completion and Coordinator CSAT. Guardrails: record completeness and Manager CSAT.</li>
+<li><strong>Bad signal to watch for:</strong> Coordinators open the checklist but do not finish it (high drop-off, validation failures or sync-failed submissions), or speed improves while record completeness or manager CSAT declines.</li>
+<li><strong>Likely post-pilot decision:</strong> If time, completion and guardrails all hold, bring the results back with a rollout funding request and consider the "Later" roadmap items. If adoption is high but completion is low, fix the flow before any wider exposure. If guardrails slip, pause and redesign.</li></ul></div></div></section>
+
+<!-- Insights -->
+<section class="slide"><div class="inner"><div class="eyebrow">Module 6</div><h2>Individual Insights</h2><p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+<div class="in-grid">
+<div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div><p>It's been a bit difficult to keep track of how the different files interact with one another and where some speific data is saved. Finding certain things turned into being quite tricky, at least when you wanted to manually check it. However - as mentioned in the AHA moment - the AI could help me.</p></div>
+<div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div><p>I should use AI more in my day to day work, on the basis of making sure it can access reliable information and context for what I'm working with. I've used it a lot already for getting insights on data and similar, but there are many more use cases I should expand it to.</p></div>
+<div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div><p>How well it works to have a repo with general things, and how powerful Copilot is to change/improve/do things with it.</p></div>
+</div></div></section>
+
+<section class="slide"><div class="inner end"><p>Andreas Bengtsson &middot; Product Management Foundations &middot; Final Project</p></div></section>
+
+<nav class="nav" aria-label="Slides"></nav><div class="count"></div>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),nav=document.querySelector('.nav'),c=document.querySelector('.count'),dots=[];
+s.forEach(function(el,i){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=function(){go(i)};nav.appendChild(b);dots.push(b)});
+function cur(){var y=innerHeight/2,k=0;s.forEach(function(el,i){if(el.getBoundingClientRect().top<=y)k=i});return k}
+function go(i){s[Math.max(0,Math.min(s.length-1,i))].scrollIntoView({behavior:'smooth'})}
+function upd(){var k=cur();dots.forEach(function(d,i){d.className=i===k?'on':''});c.textContent=(k+1)+' / '+s.length}
+addEventListener('scroll',upd,{passive:true});upd();
+addEventListener('keydown',function(e){
+var k=cur();
+if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(k+1)}
+else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(k-1)}
+else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(s.length-1)}
+});
+})();
+</script>
+</body>
+</html>
