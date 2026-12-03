@@ -1,5 +1,17 @@
 # Competitive Analysis & Journey Map (Module 2)
 
+## Competitive landscape
+
+The research names no specific competitor, so none is invented here. The evidence supports three alternatives a RouteLogic customer can choose:
+
+| Alternative | Evidence | Where it beats RouteLogic today | Where RouteLogic can win |
+|---|---|---|---|
+| **Leaner, routing-focused competitor** | UXR-04: an enterprise ops manager is "evaluating a leaner competitor that just does routing well" | Simplicity and speed of core tasks; fast onboarding | Depth of admin and reporting (UXR-10: "genuinely powerful, that's why we bought it"), once the frontline experience is fixed |
+| **Manual workarounds** (paper, screenshots, WhatsApp, calls, texts) | UXR-02, UXR-06, UXR-12: 5 of 7 drivers keep a paper manifest | Always available, no learning curve, works offline | One trusted record of route, stop and proof (see the future-state journey) |
+| **Status quo** | UXR-10: driver experience "dragging down adoption", renewal at risk | No switching cost | Renewal confidence once core actions are fast and dependable |
+
+**Positioning takeaway:** RouteLogic does not need to out-feature a leaner competitor. It must make the few high-frequency actions as fast as a focused tool while keeping its reporting depth.
+
 ## Responses
 - **Role, who are you solving for? (the specific user segment or profile):** Frontline delivery driver
 - **Goal, what is this user ultimately trying to achieve?:** Complete stops and record delivery outcomes quickly while keeping access to an accurate route.

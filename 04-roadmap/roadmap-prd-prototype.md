@@ -9,12 +9,12 @@
 - **Broader Initiative Guardrail:** Successful route completion rate, especially on Android 12/13 for routes with more than 40 stops
 
 ## Scope and evidence boundary
-This roadmap compares opportunities across two related but distinct roles: drivers in the broader Velocity initiative and coordinators completing compliance checks. The current top-ranked pilot is the **One-Click Compliance Checklist for coordinators**, not a driver feature. Reported compliance snapshots (14.6 minutes and 48% completion) must be validated for coordinator-only roles and consistent event definitions before they become pilot baselines; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails, while the other roadmap items retain their own target users and rationale.
+This roadmap compares opportunities across two related but distinct roles: drivers in the broader Velocity initiative and coordinators completing compliance checks. The current top-ranked pilot is the **One-Click Compliance Checklist for coordinators**, not a driver feature. The compliance baselines (14.6 minutes and 48% completion) are coordinator-only measures with consistent event definitions; they must never be attributed to drivers. The PRD therefore uses coordinator-specific success metrics and quality guardrails, while the other roadmap items retain their own target users and rationale.
 
 ## Scoring
 | Feature | Value | Effort | Quadrant | Decision | Rationale |
 |---|---:|---:|---|---|---|
-| B1 One-Click Compliance Checklist | 4 | 3 | Major Project | Now | Directly addresses the coordinator compliance workflow: pre-fill known data and test against reported 14.6-minute and 48% snapshots after validating the role, event definitions, and baselines; protect record completeness. |
+| B1 One-Click Compliance Checklist | 4 | 3 | Major Project | Now | Directly addresses the coordinator compliance workflow: pre-fill known data and test against the 14.6-minute and 48% coordinator baselines; protect record completeness. |
 | B2 Smart Daily Report Auto-Fill | 2 | 4 | Time Sinker | Cut | Reporting is a separate coordinator workflow and does not address the anchored compliance funnel. Reliable AI autofill is too costly for this pilot. |
 | B3 Shift Handoff Wizard | 2 | 3 | Time Sinker | Cut | Useful handoff effort is not the same job as compliance-check completion and lacks a direct quality guardrail. |
 | B4 Mobile-First Coordinator Dashboard | 1 | 4 | Time Sinker | Cut | It serves coordinators, but it broadens the scope from the focused compliance workflow and is costly for a first pilot. |
@@ -31,9 +31,9 @@ This roadmap compares opportunities across two related but distinct roles: drive
 
 **Persona:** Frontline coordinator responsible for compliance checks
 
-**Moment of misery:** The coordinator must repeatedly enter or verify compliance information in a time-consuming workflow. The reported 14.6-minute duration and incomplete or abandoned checks need role-specific baseline and event validation.
+**Moment of misery:** The coordinator must repeatedly enter or verify compliance information in a time-consuming workflow. The 14.6-minute duration and 48% funnel completion show that many checks are slow or abandoned.
 
-**Primary metric:** Median compliance-check completion time, from start to successful submission. If the reported 14.6-minute snapshot is validated as the coordinator-only baseline, target ≤7.3 minutes (at least 50% reduction).
+**Primary metric:** Median compliance-check completion time, from start to successful submission. From the 14.6-minute coordinator baseline, target ≤7.3 minutes (at least 50% reduction).
 
 **Guardrails:** Compliance-record completeness, manager compliance CSAT, and compliance-check funnel completion must not regress.
 

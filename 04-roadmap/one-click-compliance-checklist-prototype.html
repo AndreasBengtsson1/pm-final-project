@@ -2,601 +2,655 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15304b">
   <link rel="icon" href="data:,">
-  <title>One-Click Compliance Checklist | RouteLogic</title>
+  <title>One-Click Compliance Checklist | RouteLogic prototype</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #172b3b;
-      --muted: #627586;
-      --line: #d7e1e8;
-      --paper: #fff;
-      --canvas: #f2f6f8;
-      --navy: #15304b;
-      --blue: #176b87;
-      --blue-soft: #e9f4f7;
-      --green: #23734d;
-      --green-soft: #eaf5ee;
-      --amber: #805500;
-      --amber-soft: #fff5dd;
-      --red: #a33131;
-      --red-soft: #fff0ef;
-      --shadow: 0 14px 40px #19344a12;
+      --ink: #172b3b; --muted: #5a6f80; --line: #d7e1e8; --paper: #fff; --canvas: #e9eff3;
+      --navy: #15304b; --blue: #176b87; --blue-dark: #10566e; --blue-soft: #e9f4f7;
+      --green: #1f6f49; --green-soft: #eaf5ee; --amber: #7a5000; --amber-soft: #fff5dd;
+      --red: #a33131; --red-soft: #fff0ef;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 15px; line-height: 1.5; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .topbar { background: var(--navy); color: white; }
-    .topbar-inner, main { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
-    .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
-    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #78b6c8; border-radius: 10px; color: #b6e4ed; font-size: 17px; }
-    .demo-label { color: #d5e5ec; font-size: 12px; }
-    main { padding: 34px 0 54px; }
-    .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
-    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    h1 { margin: 5px 0 4px; color: var(--navy); font-size: clamp(26px, 4vw, 36px); letter-spacing: -.035em; line-height: 1.15; }
-    .intro p { max-width: 660px; margin: 8px 0 0; color: var(--muted); }
-    .assignment { min-width: 195px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
-    .assignment span, .assignment strong { display: block; }
-    .assignment span { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .assignment strong { margin-top: 3px; color: var(--navy); font-size: 15px; }
-    .notice { margin: 0 0 16px; padding: 12px 15px; border: 1px solid #b7d7e0; border-radius: 10px; background: var(--blue-soft); color: #164b5c; }
-    .notice[hidden] { display: none; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 18px; }
-    .panel { border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: var(--shadow); }
-    .form-panel { padding: 23px; }
-    .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 19px; }
-    h2 { margin: 0; color: var(--navy); font-size: 18px; letter-spacing: -.015em; }
-    .subheading { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
-    .status-badge { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .status-badge[data-state="draft"] { background: var(--amber-soft); color: var(--amber); }
-    .status-badge[data-state="submitted"], .status-badge[data-state="sync-failed"] { background: var(--blue-soft); color: var(--blue); }
-    .status-badge[data-state="synced"] { background: var(--green-soft); color: var(--green); }
-    .draft-note { margin: -8px 0 18px; color: var(--muted); font-size: 12px; }
-    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    legend { width: 100%; margin-bottom: 13px; padding: 0; color: var(--navy); font-size: 14px; font-weight: 800; }
-    .section-rule { margin: 22px 0; border: 0; border-top: 1px solid var(--line); }
-    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .field { min-width: 0; }
-    .field label, .field-label { display: block; margin-bottom: 5px; color: #294254; font-size: 12px; font-weight: 750; }
-    .required { color: var(--red); }
-    .field input[type="text"], .field input[type="number"] { width: 100%; min-height: 43px; padding: 9px 11px; border: 1px solid #b9c9d4; border-radius: 8px; background: white; color: var(--ink); }
-    .field input:focus-visible, .check-row input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #72c6dd; outline-offset: 2px; }
-    .field input[aria-invalid="true"] { border-color: var(--red); background: #fffafa; }
-    .field-help, .field-error { display: block; margin-top: 5px; font-size: 11px; }
-    .field-help { color: var(--muted); }
-    .field-error { min-height: 16px; color: var(--red); }
-    .checks { display: grid; gap: 9px; }
-    .check-row { display: flex; align-items: start; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fbfdfe; }
-    .check-row:has(input[aria-invalid="true"]) { border-color: #df9b97; background: #fffafa; }
-    .check-row input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); }
-    .check-copy { display: block; color: var(--ink); font-size: 13px; font-weight: 700; }
-    .check-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 23px; }
-    .primary-button, .secondary-button { min-height: 43px; padding: 9px 15px; border: 1px solid transparent; border-radius: 8px; font-weight: 800; }
-    .primary-button { background: var(--blue); color: white; }
-    .primary-button:hover:not(:disabled) { background: #10566e; }
-    .secondary-button { border-color: var(--line); background: white; color: var(--navy); }
-    .secondary-button:hover:not(:disabled) { background: #f4f8fa; }
-    button:disabled, input:disabled { cursor: not-allowed; opacity: .66; }
-    .error-summary { margin-top: 14px; padding: 11px 13px; border: 1px solid #e6aaa6; border-radius: 8px; background: var(--red-soft); color: #7f2626; font-size: 13px; }
-    .error-summary[hidden] { display: none; }
-    .review-panel { margin-top: 16px; padding: 14px; border: 1px solid #b7d7e0; border-radius: 10px; background: #f5fbfc; }
-    .review-panel[hidden] { display: none; }
-    .review-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-    .review-heading strong { color: var(--navy); font-size: 13px; }
-    .review-heading span { color: var(--green); font-size: 11px; font-weight: 800; }
-    .review-copy { margin: 4px 0 11px; color: var(--muted); font-size: 12px; }
-    .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; font-size: 12px; }
-    .review-grid div { min-width: 0; }
-    .review-grid dt { color: var(--muted); }
-    .review-grid dd { margin: 1px 0 0; color: var(--ink); font-weight: 750; overflow-wrap: anywhere; }
-    .review-panel[data-state="submitted"] { border-color: #b7d9c2; background: var(--green-soft); }
-    .review-panel[data-state="submitted"] .review-heading span { color: var(--green); }
-    .review-panel[data-state="sync-failed"] { border-color: #e6aaa6; background: var(--red-soft); }
-    .review-panel[data-state="sync-failed"] .review-heading span { color: var(--red); }
-    .side-panel { padding: 20px; }
-    .side-panel h2 { font-size: 16px; }
-    .progress-copy { display: flex; justify-content: space-between; gap: 12px; margin: 19px 0 7px; color: var(--muted); font-size: 12px; }
-    .progress-copy strong { color: var(--navy); }
-    progress { width: 100%; height: 9px; overflow: hidden; border: 0; border-radius: 99px; background: #e5edf1; accent-color: var(--blue); }
-    progress::-webkit-progress-bar { border-radius: 99px; background: #e5edf1; }
-    progress::-webkit-progress-value { border-radius: 99px; background: var(--blue); }
-    progress::-moz-progress-bar { border-radius: 99px; background: var(--blue); }
-    .side-copy { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
-    .trust-box { margin-top: 18px; padding: 12px; border-radius: 9px; background: #f2f7f9; color: #3c5668; font-size: 12px; }
-    .trust-box strong { display: block; margin-bottom: 3px; color: var(--navy); }
-    .prototype-tools { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 14px; }
-    .prototype-tools summary { color: var(--blue); cursor: pointer; font-size: 12px; font-weight: 800; }
-    .prototype-tools p { margin: 9px 0; color: var(--muted); font-size: 11px; }
-    .tool-actions { display: grid; gap: 8px; }
-    .tool-actions button { min-height: 36px; padding: 7px 9px; text-align: left; font-size: 11px; }
-    .telemetry { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: #f9fbfc; }
-    .telemetry summary { padding: 11px 12px; color: #385164; cursor: pointer; font-size: 12px; font-weight: 750; }
-    .telemetry dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; margin: 0; padding: 0 12px 12px; font-size: 11px; }
-    .telemetry dt { color: var(--muted); }
-    .telemetry dd { margin: 0; color: var(--ink); font-weight: 700; text-align: right; }
-    .footnote { margin: 18px 2px 0; color: var(--muted); font-size: 11px; }
     [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.45; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    :focus-visible { outline: 3px solid #4fb4d1; outline-offset: 2px; }
 
-    @media (max-width: 760px) {
-      .layout { grid-template-columns: 1fr; }
-      .side-panel { order: -1; }
-      .intro { align-items: start; flex-direction: column; }
-      .assignment { width: 100%; }
+    /* Stage: phone + prototype guide */
+    .stage { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 440px); justify-content: center; align-items: start; gap: 40px; padding: 28px 20px 40px; }
+    .phone-wrap { position: sticky; top: 20px; display: flex; justify-content: center; }
+    .phone { position: relative; width: 392px; height: min(844px, calc(100vh - 40px)); min-height: 620px; padding: 10px; border-radius: 52px; background: #0d1b29; box-shadow: 0 30px 70px #10243a40, inset 0 0 0 2px #2b4157; }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; z-index: 5; width: 92px; height: 24px; border-radius: 99px; background: #0d1b29; transform: translateX(-50%); }
+    .app { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 42px; background: #f6f9fb; }
+
+    .app-header { flex: 0 0 auto; padding: 38px 18px 12px; background: var(--navy); color: #fff; }
+    .app-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+    .brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #78b6c8; border-radius: 8px; color: #b6e4ed; font-size: 14px; }
+    .status-badge { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--amber-soft); color: var(--amber); }
+    .status-badge[data-state="syncing"], .status-badge[data-state="queued"] { background: var(--blue-soft); color: var(--blue-dark); }
+    .status-badge[data-state="synced"] { background: var(--green-soft); color: var(--green); }
+    .status-badge[data-state="sync-failed"] { background: var(--red-soft); color: var(--red); }
+    .app-title { margin: 12px 0 0; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+    .app-sub { margin: 3px 0 0; color: #c9dbe5; font-size: 13px; }
+
+    .banner { flex: 0 0 auto; padding: 9px 18px; font-size: 13px; font-weight: 650; }
+    .banner.offline { background: var(--amber-soft); color: var(--amber); border-bottom: 1px solid #ecd6a0; }
+    .banner.notice { background: var(--blue-soft); color: #164b5c; border-bottom: 1px solid #b7d7e0; }
+
+    .progress-block { flex: 0 0 auto; padding: 12px 18px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    .steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .steps li { flex: 1; }
+    .step-btn { width: 100%; min-height: 44px; padding: 4px 4px; border: 0; border-top: 4px solid #d5e0e7; background: none; color: var(--muted); font-size: 12px; font-weight: 750; text-align: left; }
+    .steps li[data-state="current"] .step-btn { border-top-color: var(--blue); color: var(--navy); }
+    .steps li[data-state="done"] .step-btn { border-top-color: var(--green); color: var(--green); }
+    .step-btn:disabled { opacity: 1; cursor: default; }
+    .progress-text { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .progress-text strong { color: var(--navy); }
+
+    .scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 18px 24px; -webkit-overflow-scrolling: touch; }
+    .screen h2 { margin: 0 0 4px; color: var(--navy); font-size: 20px; letter-spacing: -.015em; }
+    .screen h2:focus { outline: none; }
+    .lead { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .error-summary { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #e6aaa6; border-radius: 12px; background: var(--red-soft); color: #7f2626; font-size: 14px; }
+    .error-summary strong { display: block; margin-bottom: 4px; }
+    .error-summary ul { margin: 0; padding-left: 18px; }
+    .error-summary li { margin-bottom: 4px; }
+    .error-summary button { display: inline; padding: 0; border: 0; background: none; color: #7f2626; font: inherit; font-weight: 700; text-decoration: underline; text-align: left; }
+
+    .card { margin-bottom: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .label { color: #294254; font-size: 14px; font-weight: 750; }
+    .req { color: var(--red); }
+    .tag { padding: 2px 8px; border-radius: 99px; background: var(--blue-soft); color: var(--blue-dark); font-size: 11px; font-weight: 800; }
+    .text-input { width: 100%; min-height: 52px; padding: 10px 12px; border: 1.5px solid #b3c5d1; border-radius: 12px; background: #fff; font-size: 17px; }
+    .text-input[readonly] { border-color: transparent; background: #f1f6f9; font-weight: 700; }
+    .text-input[aria-invalid="true"] { border-color: var(--red); background: #fffafa; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row .text-input { flex: 1; min-width: 0; }
+    .link-btn { min-width: 64px; min-height: 52px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--blue-dark); font-weight: 800; }
+    .help { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .error { display: block; min-height: 0; margin-top: 6px; color: var(--red); font-size: 13px; font-weight: 650; }
+    .error:empty { display: none; }
+
+    .check { display: flex; align-items: flex-start; gap: 14px; width: 100%; min-height: 64px; padding: 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; }
+    .check:has(input:checked) { border-color: #8ec5a4; background: var(--green-soft); }
+    .check:has(input[aria-invalid="true"]) { border-color: #df9b97; background: #fffafa; }
+    .check input { flex: 0 0 auto; width: 28px; height: 28px; margin: 1px 0 0; accent-color: var(--green); }
+    .check-copy { font-size: 16px; font-weight: 750; }
+    .check-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .check-wrap { margin-bottom: 10px; }
+
+    .summary { margin: 0 0 12px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+    .summary-group { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .summary-group:last-child { border-bottom: 0; }
+    .summary-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; color: var(--navy); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .summary-title button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--blue-dark); font-size: 14px; font-weight: 800; text-transform: none; letter-spacing: 0; }
+    .summary dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 15px; }
+    .summary dt { color: var(--muted); }
+    .summary dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .assure { margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; background: var(--blue-soft); color: #164b5c; font-size: 14px; }
+
+    .outcome { text-align: center; padding: 8px 0 4px; }
+    .outcome-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 4px auto 12px; border-radius: 50%; font-size: 30px; font-weight: 800; }
+    .outcome[data-state="synced"] .outcome-icon { background: var(--green-soft); color: var(--green); }
+    .outcome[data-state="syncing"] .outcome-icon, .outcome[data-state="queued"] .outcome-icon { background: var(--blue-soft); color: var(--blue); }
+    .outcome[data-state="sync-failed"] .outcome-icon { background: var(--red-soft); color: var(--red); }
+    .spinner { width: 28px; height: 28px; border: 4px solid #bcd9e2; border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .outcome h2 { margin-bottom: 6px; }
+    .outcome p { margin: 0 auto 14px; max-width: 300px; color: var(--muted); font-size: 15px; }
+    .track { display: flex; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; text-align: left; }
+    .track li { flex: 1; padding-top: 8px; border-top: 4px solid #d5e0e7; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .track li.on { border-top-color: var(--green); color: var(--green); }
+    .track li.fail { border-top-color: var(--red); color: var(--red); }
+    .track li.wait { border-top-color: var(--blue); color: var(--blue-dark); }
+
+    .app-footer { flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+    .btn { min-height: 56px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 14px; font-size: 17px; font-weight: 800; }
+    .btn-primary { flex: 1; background: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+    .btn-secondary { background: #fff; border-color: var(--line); color: var(--navy); }
+    .btn-block { width: 100%; }
+    .save-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+    /* Prototype guide */
+    .guide { display: grid; gap: 14px; }
+    .panel { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .panel h2 { margin: 0 0 8px; color: var(--navy); font-size: 16px; letter-spacing: -.01em; }
+    .panel p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+    .eyebrow { margin-bottom: 4px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .guide h1 { margin: 0 0 6px; color: var(--navy); font-size: 26px; line-height: 1.15; letter-spacing: -.03em; }
+    .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 700; }
+    .switch input { width: 22px; height: 22px; accent-color: var(--blue); }
+    .metrics { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-size: 14px; }
+    .metrics dt { color: var(--muted); }
+    .metrics dd { margin: 0; font-weight: 750; text-align: right; }
+    .decisions { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .decisions li { padding-left: 12px; border-left: 3px solid var(--blue); font-size: 14px; }
+    .decisions b { display: block; color: var(--navy); }
+    .decisions span { color: var(--muted); }
+    .reset { margin-top: 6px; }
+    .footnote { margin: 0; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .stage { grid-template-columns: minmax(0, 420px); }
+      .phone-wrap { position: static; }
+      .guide { order: 2; }
     }
+    /* Real devices: drop the frame, use the full screen */
     @media (max-width: 520px) {
-      .topbar-inner, main { width: min(100% - 24px, 1120px); }
-      .topbar-inner { min-height: 60px; }
-      .demo-label { max-width: 135px; text-align: right; }
-      main { padding-top: 25px; }
-      .form-panel { padding: 17px; }
-      .field-grid { grid-template-columns: 1fr; gap: 10px; }
-      .review-grid { grid-template-columns: 1fr; }
-      .panel-heading { flex-direction: column; }
-      .status-badge { align-self: start; }
+      body { background: #f6f9fb; }
+      .stage { display: block; padding: 0; }
+      .phone-wrap { display: block; }
+      .phone { width: 100%; height: 100dvh; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+      .phone::before { display: none; }
+      .app { border-radius: 0; }
+      .app-header { padding-top: calc(14px + env(safe-area-inset-top)); }
+      .guide { padding: 20px 16px 40px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } * { scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>ROUTELOGIC</span></div>
-      <span class="demo-label">Interactive prototype · sample data only</span>
-    </div>
-  </header>
+  <div class="stage">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="app" id="app">
+          <header class="app-header">
+            <div class="app-top">
+              <div class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>ROUTELOGIC</span></div>
+              <span id="statusBadge" class="status-badge" data-state="draft">Draft</span>
+            </div>
+            <h1 class="app-title">Daily vehicle readiness</h1>
+            <p id="draftNote" class="app-sub">Route RT-4821 · Northstar Logistics</p>
+          </header>
 
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <div class="eyebrow">Coordinator workspace</div>
-        <h1 id="page-title">Compliance checklist</h1>
-        <p>Review pre-filled assignment details, complete the required checks, and submit one trustworthy record.</p>
-      </div>
-      <div class="assignment">
-        <span>Assignment</span>
-        <strong>Daily vehicle readiness</strong>
-      </div>
-    </section>
+          <div id="offlineBanner" class="banner offline" role="status" hidden>Offline. Everything you enter is saved on this device and syncs automatically when you reconnect.</div>
+          <div id="notice" class="banner notice" role="status" aria-live="polite" hidden></div>
 
-    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
-
-    <div class="layout">
-      <section class="panel form-panel" aria-labelledby="form-title">
-        <div class="panel-heading">
-          <div>
-            <h2 id="form-title">Complete this checklist</h2>
-            <p class="subheading">Required information is marked with an asterisk.</p>
+          <div class="progress-block" id="progressBlock">
+            <ol class="steps" id="steps">
+              <li data-step="0"><button type="button" class="step-btn">1 · Confirm</button></li>
+              <li data-step="1"><button type="button" class="step-btn">2 · Check</button></li>
+              <li data-step="2"><button type="button" class="step-btn">3 · Submit</button></li>
+            </ol>
+            <div class="progress-text"><span id="progressLabel">Required items</span><strong id="progressText">0 of 9</strong></div>
           </div>
-          <span id="statusBadge" class="status-badge" data-state="draft">Draft</span>
+
+          <form id="form" class="scroll" novalidate>
+            <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+            <section class="screen" id="screen0" aria-labelledby="h0">
+              <h2 id="h0" tabindex="-1">Confirm details</h2>
+              <p class="lead">We filled these in from your assignment. Check them, fix anything that's wrong, then enter the odometer.</p>
+
+              <div class="card">
+                <div class="card-head"><label class="label" for="routeId">Route ID <span class="req" aria-hidden="true">*</span></label><span class="tag">Pre-filled</span></div>
+                <div class="row">
+                  <input class="text-input" id="routeId" type="text" value="RT-4821" readonly autocomplete="off" aria-describedby="routeIdError">
+                  <button type="button" class="link-btn" data-edit="routeId" aria-label="Edit route ID">Edit</button>
+                </div>
+                <span class="error" id="routeIdError" data-error-for="routeId"></span>
+              </div>
+              <div class="card">
+                <div class="card-head"><label class="label" for="account">Account <span class="req" aria-hidden="true">*</span></label><span class="tag">Pre-filled</span></div>
+                <div class="row">
+                  <input class="text-input" id="account" type="text" value="Northstar Logistics" readonly autocomplete="off" aria-describedby="accountError">
+                  <button type="button" class="link-btn" data-edit="account" aria-label="Edit account">Edit</button>
+                </div>
+                <span class="error" id="accountError" data-error-for="account"></span>
+              </div>
+              <div class="card">
+                <div class="card-head"><label class="label" for="vehicle">Vehicle / asset ID <span class="req" aria-hidden="true">*</span></label><span class="tag">Pre-filled</span></div>
+                <div class="row">
+                  <input class="text-input" id="vehicle" type="text" value="VH-208" readonly autocomplete="off" aria-describedby="vehicleError">
+                  <button type="button" class="link-btn" data-edit="vehicle" aria-label="Edit vehicle ID">Edit</button>
+                </div>
+                <span class="error" id="vehicleError" data-error-for="vehicle"></span>
+              </div>
+              <div class="check-wrap">
+                <label class="check" for="confirmDetails">
+                  <input id="confirmDetails" type="checkbox" aria-describedby="confirmDetailsError">
+                  <span class="check-copy">These details are correct <span class="req" aria-hidden="true">*</span><small>You are responsible for what is submitted.</small></span>
+                </label>
+                <span class="error" id="confirmDetailsError" data-error-for="confirmDetails"></span>
+              </div>
+              <div class="card">
+                <label class="label" for="odometer">Odometer reading (mi) <span class="req" aria-hidden="true">*</span></label>
+                <input class="text-input" id="odometer" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 48250" aria-describedby="odometerHelp odometerError">
+                <span class="help" id="odometerHelp">Last recorded for this vehicle: 48,210 mi (sample data).</span>
+                <span class="error" id="odometerError" data-error-for="odometer"></span>
+              </div>
+            </section>
+
+            <section class="screen" id="screen1" aria-labelledby="h1" hidden>
+              <h2 id="h1" tabindex="-1">Required checks</h2>
+              <p class="lead">Only the checks that apply to this assignment. Each one needs your confirmation.</p>
+              <div class="check-wrap">
+                <label class="check" for="walkaround">
+                  <input id="walkaround" type="checkbox" aria-describedby="walkaroundError">
+                  <span class="check-copy">Vehicle walk-around completed <span class="req" aria-hidden="true">*</span><small>Checked for visible safety issues.</small></span>
+                </label>
+                <span class="error" id="walkaroundError" data-error-for="walkaround"></span>
+              </div>
+              <div class="check-wrap">
+                <label class="check" for="safetyEquipment">
+                  <input id="safetyEquipment" type="checkbox" aria-describedby="safetyEquipmentError">
+                  <span class="check-copy">Safety equipment verified <span class="req" aria-hidden="true">*</span><small>Present and in serviceable condition.</small></span>
+                </label>
+                <span class="error" id="safetyEquipmentError" data-error-for="safetyEquipment"></span>
+              </div>
+              <div class="check-wrap">
+                <label class="check" for="documents">
+                  <input id="documents" type="checkbox" aria-describedby="documentsError">
+                  <span class="check-copy">Vehicle documents verified <span class="req" aria-hidden="true">*</span><small>Current and available.</small></span>
+                </label>
+                <span class="error" id="documentsError" data-error-for="documents"></span>
+              </div>
+              <div class="card">
+                <label class="label" for="evidenceRef">Inspection record number <span class="req" aria-hidden="true">*</span></label>
+                <input class="text-input" id="evidenceRef" type="text" autocomplete="off" placeholder="e.g. INS-20931" aria-describedby="evidenceHelp evidenceRefError">
+                <span class="help" id="evidenceHelp">The reference for the required inspection evidence.</span>
+                <span class="error" id="evidenceRefError" data-error-for="evidenceRef"></span>
+              </div>
+            </section>
+
+            <section class="screen" id="screen2" aria-labelledby="h2" hidden>
+              <h2 id="h2" tabindex="-1">Review and submit</h2>
+              <p class="lead">One last look. Submitting creates the compliance record for this assignment.</p>
+              <div class="summary">
+                <div class="summary-group">
+                  <div class="summary-title"><span>Details</span><button type="button" data-goto="0">Edit</button></div>
+                  <dl>
+                    <dt>Route</dt><dd id="rvRoute">—</dd>
+                    <dt>Account</dt><dd id="rvAccount">—</dd>
+                    <dt>Vehicle</dt><dd id="rvVehicle">—</dd>
+                    <dt>Odometer</dt><dd id="rvOdometer">—</dd>
+                  </dl>
+                </div>
+                <div class="summary-group">
+                  <div class="summary-title"><span>Checks</span><button type="button" data-goto="1">Edit</button></div>
+                  <dl>
+                    <dt>Walk-around</dt><dd id="rvWalk">—</dd>
+                    <dt>Safety equipment</dt><dd id="rvSafety">—</dd>
+                    <dt>Documents</dt><dd id="rvDocs">—</dd>
+                    <dt>Evidence</dt><dd id="rvEvidence">—</dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="assure" id="submitAssure">Your checklist is saved on this device. If you lose signal, it is kept safe and syncs when you reconnect.</p>
+            </section>
+
+            <section class="screen" id="screenDone" aria-labelledby="hd" hidden>
+              <div class="outcome" id="outcome" data-state="syncing">
+                <div class="outcome-icon" id="outcomeIcon" aria-hidden="true"></div>
+                <h2 id="hd" tabindex="-1">Submitting…</h2>
+                <p id="outcomeCopy"></p>
+              </div>
+              <ol class="track" id="track" aria-label="Submission progress">
+                <li id="trSaved">Saved on device</li>
+                <li id="trSync">Syncing</li>
+                <li id="trDone">Synced</li>
+              </ol>
+              <div class="summary">
+                <div class="summary-group">
+                  <dl>
+                    <dt>Record</dt><dd id="doneRecord">—</dd>
+                    <dt>Route</dt><dd id="doneRoute">—</dd>
+                    <dt>Vehicle</dt><dd id="doneVehicle">—</dd>
+                    <dt>Odometer</dt><dd id="doneOdo">—</dd>
+                    <dt>Evidence</dt><dd id="doneEvidence">—</dd>
+                  </dl>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="retryBtn" hidden>Retry sync</button>
+              <button type="button" class="btn btn-secondary btn-block" id="newBtn" hidden>Start a new checklist</button>
+              <p class="save-note" id="doneNote"></p>
+            </section>
+          </form>
+
+          <footer class="app-footer" id="footer">
+            <button type="button" class="btn btn-secondary" id="backBtn">Back</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+          </footer>
         </div>
-        <p id="draftNote" class="draft-note">Your draft is saved on this device as you work.</p>
-
-        <form id="checklistForm" novalidate>
-          <fieldset id="assignmentFields">
-            <legend>Review assignment details</legend>
-            <div class="field-grid">
-              <div class="field">
-                <label for="routeId">Route ID <span class="required">*</span></label>
-                <input id="routeId" name="routeId" type="text" value="RT-4821" required autocomplete="off" aria-describedby="routeIdHelp routeIdError">
-                <small id="routeIdHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
-                <small id="routeIdError" class="field-error" data-error-for="routeId"></small>
-              </div>
-              <div class="field">
-                <label for="account">Account <span class="required">*</span></label>
-                <input id="account" name="account" type="text" value="Northstar Logistics" required autocomplete="organization" aria-describedby="accountHelp accountError">
-                <small id="accountHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
-                <small id="accountError" class="field-error" data-error-for="account"></small>
-              </div>
-              <div class="field">
-                <label for="vehicle">Vehicle / asset ID <span class="required">*</span></label>
-                <input id="vehicle" name="vehicle" type="text" value="VH-208" required autocomplete="off" aria-describedby="vehicleHelp vehicleError">
-                <small id="vehicleHelp" class="field-help">Pre-filled from the assignment. Review or correct it.</small>
-                <small id="vehicleError" class="field-error" data-error-for="vehicle"></small>
-              </div>
-              <div class="field">
-                <label for="odometer">Odometer reading <span class="required">*</span></label>
-                <input id="odometer" name="odometer" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="odometerHelp odometerError">
-                <small id="odometerHelp" class="field-help">Enter the current reading in miles.</small>
-                <small id="odometerError" class="field-error" data-error-for="odometer"></small>
-              </div>
-            </div>
-          </fieldset>
-
-          <hr class="section-rule">
-
-          <fieldset id="requiredChecks">
-            <legend>Complete required checks</legend>
-            <div class="checks">
-              <label class="check-row" for="walkaround">
-                <input id="walkaround" name="walkaround" type="checkbox" required aria-describedby="walkaroundError">
-                <span class="check-copy">Vehicle walk-around completed <span class="required">*</span><small>Confirm the vehicle has been checked for visible safety issues.</small></span>
-              </label>
-              <small id="walkaroundError" class="field-error" data-error-for="walkaround"></small>
-              <label class="check-row" for="safetyEquipment">
-                <input id="safetyEquipment" name="safetyEquipment" type="checkbox" required aria-describedby="safetyEquipmentError">
-                <span class="check-copy">Required safety equipment verified <span class="required">*</span><small>Confirm required equipment is present and in serviceable condition.</small></span>
-              </label>
-              <small id="safetyEquipmentError" class="field-error" data-error-for="safetyEquipment"></small>
-              <label class="check-row" for="documents">
-                <input id="documents" name="documents" type="checkbox" required aria-describedby="documentsError">
-                <span class="check-copy">Vehicle documents verified <span class="required">*</span><small>Confirm required vehicle documents are current and available.</small></span>
-              </label>
-              <small id="documentsError" class="field-error" data-error-for="documents"></small>
-            </div>
-            <div class="field" style="margin-top: 13px">
-              <label for="evidenceRef">Inspection evidence reference <span class="required">*</span></label>
-              <input id="evidenceRef" name="evidenceRef" type="text" required autocomplete="off" placeholder="For example, inspection record number" aria-describedby="evidenceHelp evidenceRefError">
-              <small id="evidenceHelp" class="field-help">Enter the reference for the required inspection evidence.</small>
-              <small id="evidenceRefError" class="field-error" data-error-for="evidenceRef"></small>
-            </div>
-          </fieldset>
-
-          <div id="errorSummary" class="error-summary" role="alert" hidden></div>
-          <section id="reviewPanel" class="review-panel" aria-live="polite" hidden>
-            <div class="review-heading">
-              <strong id="reviewTitle">Ready to submit</strong>
-              <span id="reviewState">All checks complete</span>
-            </div>
-            <p id="reviewCopy" class="review-copy">Confirm these details before creating the compliance record.</p>
-            <dl class="review-grid">
-              <div><dt>Assignment</dt><dd id="reviewAssignment">—</dd></div>
-              <div><dt>Vehicle</dt><dd id="reviewVehicle">—</dd></div>
-              <div><dt>Odometer</dt><dd id="reviewOdometer">—</dd></div>
-              <div><dt>Evidence</dt><dd id="reviewEvidence">—</dd></div>
-            </dl>
-          </section>
-          <div class="actions">
-            <button id="submitButton" class="primary-button" type="submit">Submit compliance checklist</button>
-            <button id="newChecklistButton" class="secondary-button" type="button" hidden>Start a new demo checklist</button>
-          </div>
-        </form>
-      </section>
-
-      <aside class="panel side-panel" aria-labelledby="progress-title">
-        <h2 id="progress-title">Checklist progress</h2>
-        <div class="progress-copy"><span>Required fields complete</span><strong id="progressText">0 of 8</strong></div>
-        <progress id="progressBar" value="0" max="8" aria-label="Required fields completed">0 of 8</progress>
-        <p id="progressHint" class="side-copy">Complete every required field before submitting.</p>
-
-        <div class="trust-box">
-          <strong>Draft recovery</strong>
-          Your progress is saved in this browser. You can close the page and return to this demo.
-        </div>
-
-        <details class="telemetry">
-          <summary>Prototype evaluation signals</summary>
-          <dl>
-            <dt>Elapsed time</dt><dd id="elapsedMetric">0:00</dd>
-            <dt>Fields reviewed</dt><dd id="reviewedMetric">0</dd>
-            <dt>Prefilled values corrected</dt><dd id="correctedMetric">0</dd>
-            <dt>Validation attempts</dt><dd id="validationMetric">0</dd>
-            <dt>Submission</dt><dd id="submissionMetric">Not submitted</dd>
-            <dt>Sync state</dt><dd id="syncMetric">Draft</dd>
-          </dl>
-        </details>
-
-        <details class="prototype-tools">
-          <summary>Prototype state controls</summary>
-          <p>Demo-only controls for reviewing submission and sync states. No live records are sent.</p>
-          <div class="tool-actions">
-            <button id="syncSuccessButton" class="secondary-button" type="button" disabled>Mark sync successful</button>
-            <button id="syncFailureButton" class="secondary-button" type="button" disabled>Simulate sync failure</button>
-            <button id="retrySyncButton" class="secondary-button" type="button" disabled>Retry sync</button>
-          </div>
-        </details>
-      </aside>
+      </div>
     </div>
-    <p class="footnote">Prototype only: sample checklist, local browser storage, and simulated sync states. Do not enter real customer or compliance data.</p>
-  </main>
+
+    <aside class="guide" aria-label="Prototype guide">
+      <div class="panel">
+        <div class="eyebrow">RouteLogic · Velocity · coordinator pilot</div>
+        <h1>One-Click Compliance Checklist</h1>
+        <p>Interactive prototype of the first pilot feature. A frontline coordinator confirms pre-filled details, completes only the required checks and submits one complete record. Try the offline and sync-failure states with the controls below.</p>
+        <p class="footnote">Pilot target: median start-to-submit time of 7.3 minutes or less (baseline 14.6), with no decline in record completeness or manager confidence.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Demo controls</h2>
+        <label class="switch" for="simOffline"><span>Simulate offline</span><input id="simOffline" type="checkbox"></label>
+        <label class="switch" for="simFail"><span>Make the next sync fail</span><input id="simFail" type="checkbox"></label>
+        <button type="button" class="btn btn-secondary btn-block reset" id="resetBtn">Reset demo</button>
+      </div>
+
+      <div class="panel">
+        <h2>Evaluation signals (live)</h2>
+        <dl class="metrics">
+          <dt>Elapsed time</dt><dd id="mElapsed">0:00</dd>
+          <dt>Screens to submit</dt><dd>3</dd>
+          <dt>Required items complete</dt><dd id="mRequired">0 of 9</dd>
+          <dt>Fields reviewed</dt><dd id="mReviewed">0</dd>
+          <dt>Pre-filled values corrected</dt><dd id="mCorrected">0</dd>
+          <dt>Times blocked by validation</dt><dd id="mValidation">0</dd>
+          <dt>Submission</dt><dd id="mSubmission">Not submitted</dd>
+          <dt>Sync state</dt><dd id="mSync">Draft</dd>
+        </dl>
+      </div>
+
+      <div class="panel">
+        <h2>Design decisions and evidence</h2>
+        <ul class="decisions">
+          <li><b>Pre-filled, never auto-accepted</b><span>Values come from the assignment; the coordinator must confirm them. (PRD must-haves 1 and 4)</span></li>
+          <li><b>Three screens, big targets, bottom actions</b><span>Field research shows multi-screen flows push people to texts and calls (UXR-01, BUG-2055). Thumb-reach controls suit hands-busy work.</span></li>
+          <li><b>Only the required checks</b><span>Feature sprawl buries what people need (UXR-04, UXR-11, BUG-2079). No menus, no optional clutter.</span></li>
+          <li><b>Saved on device, works offline</b><span>Weak signal made the current app unusable (UXR-06, BUG-2050). Drafts and submissions are kept locally and sync later.</span></li>
+          <li><b>Never silent about sync</b><span>Silent upload failures led to repeat attempts (UXR-07, BUG-2061). Every state is visible, with a one-tap retry.</span></li>
+          <li><b>Specific, plain-language errors</b><span>Blocked submissions list exactly what to fix and jump to the field.</span></li>
+        </ul>
+        <p class="footnote" style="margin-top:12px">The field research was gathered from drivers, dispatchers and managers. It informs the interaction principles; usability testing with coordinators is still required.</p>
+      </div>
+      <p class="footnote">Prototype only: sample data, local browser storage and simulated sync. Do not enter real customer or compliance data. Nothing is sent to RouteLogic.</p>
+    </aside>
+  </div>
 
   <script>
     (() => {
-      const storageKey = "routelogic-compliance-checklist-prototype-v1";
-      const seedValues = {
-        routeId: "RT-4821",
-        account: "Northstar Logistics",
-        vehicle: "VH-208",
-        odometer: "",
-        walkaround: false,
-        safetyEquipment: false,
-        documents: false,
-        evidenceRef: ""
-      };
-      const statusLabels = {
-        draft: "Draft",
-        submitted: "Submitted · sync pending",
-        "sync-failed": "Sync failed",
-        synced: "Submitted · synced"
-      };
-      const form = document.getElementById("checklistForm");
-      const requiredFields = [...form.querySelectorAll("[required]")];
-      const notice = document.getElementById("notice");
-      const errorSummary = document.getElementById("errorSummary");
-      const statusBadge = document.getElementById("statusBadge");
-      const submitButton = document.getElementById("submitButton");
-      const newChecklistButton = document.getElementById("newChecklistButton");
-      const stateButtons = {
-        success: document.getElementById("syncSuccessButton"),
-        failure: document.getElementById("syncFailureButton"),
-        retry: document.getElementById("retrySyncButton")
-      };
+      const STORAGE_KEY = "routelogic-compliance-checklist-prototype-v2";
+      const LAST_ODOMETER = 48210;
+      const SYNC_DELAY_MS = 1600;
+      const FIELDS = ["routeId", "account", "vehicle", "odometer", "confirmDetails", "walkaround", "safetyEquipment", "documents", "evidenceRef"];
+      const CHECKBOXES = ["confirmDetails", "walkaround", "safetyEquipment", "documents"];
+      const STEP_FIELDS = [["routeId", "account", "vehicle", "odometer", "confirmDetails"], ["walkaround", "safetyEquipment", "documents", "evidenceRef"], FIELDS];
+      const LABELS = { routeId: "Route ID", account: "Account", vehicle: "Vehicle / asset ID", odometer: "Odometer reading", confirmDetails: "Confirmation of details", walkaround: "Vehicle walk-around", safetyEquipment: "Safety equipment", documents: "Vehicle documents", evidenceRef: "Inspection record number" };
+      const SEED = { routeId: "RT-4821", account: "Northstar Logistics", vehicle: "VH-208", odometer: "", confirmDetails: false, walkaround: false, safetyEquipment: false, documents: false, evidenceRef: "" };
+      const STATUS_LABEL = { draft: "Draft", syncing: "Syncing", queued: "Saved · waiting", synced: "Synced", "sync-failed": "Sync failed" };
+      const $ = id => document.getElementById(id);
+      const form = $("form");
 
-      function freshState() {
-        return {
-          values: { ...seedValues },
-          status: "draft",
-          startedAt: Date.now(),
-          submittedAt: null,
-          recordId: null,
-          reviewed: [],
-          corrected: [],
-          validationAttempts: 0,
-          savedAt: null
-        };
-      }
-
+      const freshState = sim => ({
+        values: { ...SEED }, step: 0, status: "draft", startedAt: null, submittedAt: null, recordId: null,
+        reviewed: [], corrected: [], validationAttempts: 0, savedAt: null, sim: sim || { offline: false, fail: false }
+      });
       let state = freshState();
+      let syncTimer = null;
 
-      function showNotice(message) {
-        notice.textContent = message;
-        notice.hidden = !message;
-      }
+      function notice(msg) { $("notice").textContent = msg || ""; $("notice").hidden = !msg; }
 
-      function loadState() {
+      function load() {
         try {
-          const saved = localStorage.getItem(storageKey);
-          if (!saved) return;
-          const parsed = JSON.parse(saved);
-          if (!parsed || typeof parsed !== "object" || !parsed.values || typeof parsed.values !== "object") {
-            throw new Error("Saved draft has an unexpected format.");
-          }
-          state = {
-            ...freshState(),
-            ...parsed,
-            values: { ...seedValues, ...parsed.values },
-            reviewed: Array.isArray(parsed.reviewed) ? parsed.reviewed : [],
-            corrected: Array.isArray(parsed.corrected) ? parsed.corrected : []
-          };
-          showNotice(state.status === "draft"
-            ? "Your saved draft was restored from this browser."
-            : "Your submitted checklist and sync state were restored from this browser.");
-        } catch (error) {
-          showNotice("The saved draft could not be restored. This demo will start a new checklist. " + error.message);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== "object" || !p.values || typeof p.values !== "object") throw new Error("unexpected format");
+          state = { ...freshState(), ...p, values: { ...SEED, ...p.values }, sim: { offline: false, fail: false, ...(p.sim || {}) },
+            reviewed: Array.isArray(p.reviewed) ? p.reviewed : [], corrected: Array.isArray(p.corrected) ? p.corrected : [] };
+          if (![0, 1, 2].includes(state.step)) state.step = 0;
+          notice(state.status === "draft" ? "Welcome back. Your draft was restored from this device." : "Your submitted checklist was restored from this device.");
+        } catch (e) {
           state = freshState();
+          notice("The saved draft could not be restored, so a new checklist was started.");
         }
       }
 
-      function readFormValues() {
-        const values = {};
-        for (const field of requiredFields) {
-          values[field.id] = field.type === "checkbox" ? field.checked : field.value;
+      function persist() {
+        try { state.savedAt = Date.now(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+        catch (e) { notice("This browser could not save your draft. Keep this page open."); return false; }
+      }
+
+      function markStarted() { if (!state.startedAt && state.status === "draft") { state.startedAt = Date.now(); persist(); } }
+
+      function readValues() {
+        const v = {};
+        for (const id of FIELDS) { const el = $(id); v[id] = CHECKBOXES.includes(id) ? el.checked : el.value; }
+        return v;
+      }
+
+      function validate(id, value) {
+        const text = typeof value === "string" ? value.trim() : value;
+        switch (id) {
+          case "routeId": return text ? "" : "Enter the route ID.";
+          case "account": return text ? "" : "Enter the account name.";
+          case "vehicle": return text ? "" : "Enter the vehicle or asset ID.";
+          case "odometer":
+            if (!text) return "Enter the current odometer reading.";
+            if (!/^\d+$/.test(text)) return "Use whole numbers only, for example 48250.";
+            if (Number(text) < LAST_ODOMETER) return "The reading can't be lower than the last recorded " + LAST_ODOMETER.toLocaleString("en-US") + " mi.";
+            return "";
+          case "confirmDetails": return text ? "" : "Confirm that the details above are correct.";
+          case "evidenceRef": return text && text.length >= 4 ? "" : "Enter the inspection record number (at least 4 characters).";
+          default: return text ? "" : "Confirm this check to continue.";
         }
-        return values;
       }
 
-      function persistState() {
-        state.values = readFormValues();
-        const previousSavedAt = state.savedAt;
-        state.savedAt = Date.now();
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(state));
-          return true;
-        } catch (error) {
-          state.savedAt = previousSavedAt;
-          showNotice("This browser could not save the draft. Keep this page open or try another browser. " + error.message);
-          return false;
+      const isComplete = id => !validate(id, state.values[id]);
+      const requiredDone = () => FIELDS.filter(isComplete).length;
+
+      function showErrors(ids) {
+        for (const id of FIELDS) {
+          const msg = ids.includes(id) ? validate(id, state.values[id]) : "";
+          const el = $(id), err = $(id + "Error");
+          if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+          if (err) err.textContent = msg;
         }
       }
 
-      function fieldIsComplete(field) {
-        if (field.type === "checkbox") return field.checked;
-        if (!field.value.trim()) return false;
-        return field.type !== "number" || (field.validity.valid && Number(field.value) >= 0);
+      function clearError(id) { $(id).removeAttribute("aria-invalid"); const e = $(id + "Error"); if (e) e.textContent = ""; }
+
+      function showSummary(invalid) {
+        const box = $("errorSummary");
+        if (!invalid.length) { box.hidden = true; box.innerHTML = ""; return; }
+        box.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = invalid.length === 1 ? "1 item needs your attention" : invalid.length + " items need your attention";
+        const ul = document.createElement("ul");
+        for (const id of invalid) {
+          const li = document.createElement("li"), b = document.createElement("button");
+          b.type = "button"; b.textContent = LABELS[id] + ": " + validate(id, state.values[id]); b.dataset.focus = id;
+          li.appendChild(b); ul.appendChild(li);
+        }
+        box.append(strong, ul);
+        box.hidden = false;
+        box.focus();
       }
 
-      function updateProgress() {
-        const complete = requiredFields.filter(fieldIsComplete).length;
-        const total = requiredFields.length;
-        document.getElementById("progressText").textContent = `${complete} of ${total}`;
-        const progress = document.getElementById("progressBar");
-        progress.max = total;
-        progress.value = complete;
-        progress.textContent = `${complete} of ${total}`;
-        document.getElementById("progressHint").textContent = complete === total
-          ? "All required fields are complete. Review, then submit."
-          : `${total - complete} required ${total - complete === 1 ? "field remains" : "fields remain"} before submission.`;
+      function stepOf(id) { return STEP_FIELDS[0].includes(id) ? 0 : 1; }
+
+      function goto(step, focusHeading = true) {
+        state.step = step;
+        persist();
+        render();
+        if (focusHeading) $("h" + step).focus({ preventScroll: true });
+        $("form").scrollTop = 0;
       }
 
       function elapsedLabel() {
-        const end = state.submittedAt || Date.now();
-        const seconds = Math.max(0, Math.floor((end - state.startedAt) / 1000));
-        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+        if (!state.startedAt) return "0:00";
+        const s = Math.max(0, Math.floor(((state.submittedAt || Date.now()) - state.startedAt) / 1000));
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
       }
 
-      function renderStatus() {
-        statusBadge.dataset.state = state.status;
-        statusBadge.textContent = statusLabels[state.status] || statusLabels.draft;
-        document.getElementById("draftNote").textContent = state.status === "draft"
-          ? (state.savedAt ? `Draft saved on this device at ${new Date(state.savedAt).toLocaleTimeString()}.` : "No draft has been saved on this device yet.")
-          : (state.status === "sync-failed"
-            ? "Your submitted checklist is preserved on this device. Retry sync when ready."
-            : "This prototype records submission locally and does not send real data.");
-        const isDraft = state.status === "draft";
-        for (const field of form.querySelectorAll("input")) field.disabled = !isDraft;
-        submitButton.hidden = !isDraft;
-        newChecklistButton.hidden = isDraft;
-        stateButtons.success.disabled = !["submitted", "sync-failed"].includes(state.status);
-        stateButtons.failure.disabled = !["submitted", "synced"].includes(state.status);
-        stateButtons.retry.disabled = state.status !== "sync-failed";
-        document.getElementById("syncMetric").textContent = statusLabels[state.status] || statusLabels.draft;
-        document.getElementById("submissionMetric").textContent = state.submittedAt
-          ? new Date(state.submittedAt).toLocaleTimeString()
-          : "Not submitted";
-        document.getElementById("elapsedMetric").textContent = elapsedLabel();
+      function renderValues() {
+        for (const id of FIELDS) {
+          const el = $(id), v = state.values[id];
+          if (CHECKBOXES.includes(id)) el.checked = Boolean(v); else if (el.value !== (v ?? "")) el.value = v ?? "";
+        }
       }
 
       function renderReview() {
-        const values = readFormValues();
-        const complete = requiredFields.every(fieldIsComplete);
-        const reviewPanel = document.getElementById("reviewPanel");
-        const isSubmitted = state.status !== "draft";
-        reviewPanel.hidden = !complete && !isSubmitted;
-        if (reviewPanel.hidden) return;
-        reviewPanel.dataset.state = isSubmitted ? state.status : "ready";
-        document.getElementById("reviewTitle").textContent = isSubmitted
-          ? (state.status === "sync-failed" ? "Submitted record needs sync" : "Submitted record")
-          : "Ready to submit";
-        document.getElementById("reviewState").textContent = isSubmitted
-          ? (state.recordId ? `Record ${state.recordId}` : statusLabels[state.status])
-          : "All checks complete";
-        document.getElementById("reviewCopy").textContent = isSubmitted
-          ? "This demo record is preserved locally. No live compliance record was created."
-          : "Confirm these details before creating the compliance record.";
-        document.getElementById("reviewAssignment").textContent = `${values.routeId || "—"} · ${values.account || "—"}`;
-        document.getElementById("reviewVehicle").textContent = values.vehicle || "—";
-        document.getElementById("reviewOdometer").textContent = values.odometer ? `${values.odometer} mi` : "—";
-        document.getElementById("reviewEvidence").textContent = values.evidenceRef || "—";
+        const v = state.values, yes = b => b ? "Confirmed" : "Not confirmed";
+        $("rvRoute").textContent = v.routeId || "—"; $("rvAccount").textContent = v.account || "—"; $("rvVehicle").textContent = v.vehicle || "—";
+        $("rvOdometer").textContent = v.odometer ? Number(v.odometer).toLocaleString("en-US") + " mi" : "—";
+        $("rvWalk").textContent = yes(v.walkaround); $("rvSafety").textContent = yes(v.safetyEquipment); $("rvDocs").textContent = yes(v.documents);
+        $("rvEvidence").textContent = v.evidenceRef || "—";
+        $("submitAssure").textContent = state.sim.offline
+          ? "You're offline. Submitting saves the record on this device and syncs it automatically when you reconnect."
+          : "Your checklist is saved on this device. If you lose signal, it is kept safe and syncs when you reconnect.";
+      }
+
+      function renderDone() {
+        const s = state.status, v = state.values;
+        $("outcome").dataset.state = s;
+        const icon = $("outcomeIcon");
+        icon.innerHTML = s === "synced" ? "✓" : s === "sync-failed" ? "!" : s === "queued" ? "⏸" : '<span class="spinner"></span>';
+        const copy = {
+          syncing: ["Submitting…", "Your checklist is saved on this device and is being sent to RouteLogic."],
+          queued: ["Saved on this device", "You're offline. We'll send it automatically as soon as you reconnect. You don't need to do anything."],
+          synced: ["Submitted", "Your compliance record is complete and synced to RouteLogic."],
+          "sync-failed": ["Not synced yet", "Your checklist is safe on this device. Tap Retry sync when you have signal."]
+        }[s];
+        $("hd").textContent = copy[0]; $("outcomeCopy").textContent = copy[1];
+        $("trSaved").className = "on";
+        $("trSync").className = s === "synced" ? "on" : s === "sync-failed" ? "fail" : "wait";
+        $("trSync").textContent = s === "sync-failed" ? "Sync failed" : s === "queued" ? "Waiting" : "Syncing";
+        $("trDone").className = s === "synced" ? "on" : "";
+        $("doneRecord").textContent = state.recordId || "—"; $("doneRoute").textContent = v.routeId; $("doneVehicle").textContent = v.vehicle;
+        $("doneOdo").textContent = v.odometer ? Number(v.odometer).toLocaleString("en-US") + " mi" : "—"; $("doneEvidence").textContent = v.evidenceRef;
+        $("retryBtn").hidden = s !== "sync-failed";
+        $("newBtn").hidden = s !== "synced";
+        $("doneNote").textContent = s === "synced" ? "Prototype: no real record was created." : "Prototype: nothing leaves this browser.";
+      }
+
+      function renderMetrics() {
+        $("mElapsed").textContent = elapsedLabel();
+        $("mRequired").textContent = requiredDone() + " of " + FIELDS.length;
+        $("mReviewed").textContent = state.reviewed.length; $("mCorrected").textContent = state.corrected.length; $("mValidation").textContent = state.validationAttempts;
+        $("mSubmission").textContent = state.submittedAt ? new Date(state.submittedAt).toLocaleTimeString() : "Not submitted";
+        $("mSync").textContent = STATUS_LABEL[state.status];
       }
 
       function render() {
-        for (const field of requiredFields) {
-          const value = state.values[field.id];
-          if (field.type === "checkbox") field.checked = Boolean(value);
-          else field.value = value ?? "";
-        }
-        updateProgress();
-        renderStatus();
-        renderReview();
-        document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
-        document.getElementById("correctedMetric").textContent = String(state.corrected.length);
-        document.getElementById("validationMetric").textContent = String(state.validationAttempts);
+        const draft = state.status === "draft";
+        renderValues();
+        $("statusBadge").dataset.state = state.status; $("statusBadge").textContent = STATUS_LABEL[state.status];
+        $("offlineBanner").hidden = !state.sim.offline;
+        $("simOffline").checked = state.sim.offline; $("simFail").checked = state.sim.fail;
+        $("draftNote").textContent = draft && state.savedAt ? "Draft saved " + new Date(state.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · on this device" : "Route " + state.values.routeId + " · " + state.values.account;
+        $("progressBlock").hidden = !draft;
+        $("footer").hidden = !draft;
+        for (let i = 0; i < 3; i++) $("screen" + i).hidden = !draft || state.step !== i;
+        $("screenDone").hidden = draft;
+        $("errorSummary").hidden = $("errorSummary").hidden || !draft;
+        document.querySelectorAll("#steps li").forEach(li => {
+          const i = Number(li.dataset.step), btn = li.querySelector("button");
+          li.dataset.state = i === state.step ? "current" : i < state.step ? "done" : "todo";
+          btn.disabled = i > state.step;
+          if (i === state.step) btn.setAttribute("aria-current", "step"); else btn.removeAttribute("aria-current");
+        });
+        $("progressText").textContent = requiredDone() + " of " + FIELDS.length;
+        $("backBtn").hidden = state.step === 0;
+        $("nextBtn").textContent = state.step === 2 ? "Submit checklist" : state.step === 1 ? "Review" : "Continue";
+        if (state.step === 2) renderReview();
+        if (!draft) renderDone();
+        renderMetrics();
       }
 
-      function clearFieldError(field) {
-        field.removeAttribute("aria-invalid");
-        const error = form.querySelector(`[data-error-for="${field.id}"]`);
-        if (error) error.textContent = "";
+      function startSync() {
+        clearTimeout(syncTimer);
+        if (state.sim.offline) { state.status = "queued"; persist(); render(); return; }
+        state.status = "syncing"; persist(); render();
+        syncTimer = setTimeout(() => {
+          if (state.sim.fail) { state.sim.fail = false; state.status = "sync-failed"; }
+          else { state.status = "synced"; notice(""); }
+          persist(); render();
+          if (state.status === "sync-failed" || state.status === "synced") $("hd").focus({ preventScroll: true });
+        }, SYNC_DELAY_MS);
       }
 
-      function errorFor(field) {
-        if (field.type === "checkbox") return "Confirm this required check before submitting.";
-        if (!field.value.trim()) return "This field is required.";
-        if (field.type === "number" && (!field.validity.valid || Number(field.value) < 0)) {
-          return "Enter a valid reading of 0 or greater.";
-        }
-        return "";
-      }
-
-      function updateDraft(event) {
-        if (state.status !== "draft") return;
-        const field = event.target;
-        if (field.matches("input")) {
-          state.values[field.id] = field.type === "checkbox" ? field.checked : field.value;
-          clearFieldError(field);
-          errorSummary.hidden = true;
-          if (["routeId", "account", "vehicle"].includes(field.id) && field.value !== seedValues[field.id]) {
-            if (!state.corrected.includes(field.id)) state.corrected.push(field.id);
-          }
-        }
-        persistState();
-        updateProgress();
-        document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
-        document.getElementById("correctedMetric").textContent = String(state.corrected.length);
-      }
-
-      form.addEventListener("focusin", event => {
-        const field = event.target;
-        if (field.matches("input") && !state.reviewed.includes(field.id)) {
-          state.reviewed.push(field.id);
-          persistState();
-          document.getElementById("reviewedMetric").textContent = String(state.reviewed.length);
-        }
-      });
-      form.addEventListener("input", updateDraft);
-      form.addEventListener("change", updateDraft);
-
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (state.status !== "draft") return;
-        state.validationAttempts += 1;
-        const invalidFields = requiredFields.filter(field => !fieldIsComplete(field));
-        for (const field of requiredFields) {
-          const message = errorFor(field);
-          const error = form.querySelector(`[data-error-for="${field.id}"]`);
-          if (message) field.setAttribute("aria-invalid", "true");
-          else field.removeAttribute("aria-invalid");
-          if (error) error.textContent = message;
-        }
-        document.getElementById("validationMetric").textContent = String(state.validationAttempts);
-        if (invalidFields.length) {
-          errorSummary.textContent = `Complete or correct ${invalidFields.length} highlighted ${invalidFields.length === 1 ? "field" : "fields"} before submitting.`;
-          errorSummary.hidden = false;
-          persistState();
-          invalidFields[0].focus();
+      function advance() {
+        markStarted();
+        state.values = readValues();
+        const ids = STEP_FIELDS[state.step];
+        const invalid = ids.filter(id => !isComplete(id));
+        if (invalid.length) state.validationAttempts += 1;
+        showErrors(ids);
+        if (invalid.length) {
+          showSummary(invalid);
+          persist(); renderMetrics();
+          if (state.step === 2) { const first = invalid[0]; goto(stepOf(first), false); showErrors(STEP_FIELDS[stepOf(first)]); showSummary(invalid); }
           return;
         }
-        state.values = readFormValues();
-        state.status = "submitted";
+        showSummary([]);
+        if (state.step < 2) { goto(state.step + 1); return; }
         state.submittedAt = Date.now();
-        state.recordId = `CMP-${String(Date.now()).slice(-6)}`;
-        persistState();
-        render();
-        showNotice("Checklist submitted in this demo. No live compliance record was created.");
-      });
-
-      stateButtons.success.addEventListener("click", () => {
-        if (!["submitted", "sync-failed"].includes(state.status)) return;
-        state.status = "synced";
-        persistState();
-        render();
-        showNotice("Demo sync succeeded. No data was sent to RouteLogic.");
-      });
-
-      stateButtons.failure.addEventListener("click", () => {
-        if (!["submitted", "synced"].includes(state.status)) return;
-        state.status = "sync-failed";
-        persistState();
-        render();
-        showNotice("Demo sync failed. Your submitted checklist remains saved on this device.");
-      });
-
-      stateButtons.retry.addEventListener("click", () => {
-        if (state.status !== "sync-failed") return;
-        state.status = "submitted";
-        persistState();
-        render();
-        showNotice("Retry queued in this demo. Use the state controls to mark the sync result.");
-      });
-
-      newChecklistButton.addEventListener("click", () => {
-        state = freshState();
-        errorSummary.hidden = true;
-        showNotice("Started a new sample checklist.");
-        render();
-        persistState();
-        render();
-        form.querySelector("#routeId").focus();
-      });
-
-      loadState();
-      render();
-      if (!state.savedAt && state.status === "draft") {
-        persistState();
-        render();
+        state.recordId = "CMP-" + String(state.submittedAt).slice(-6);
+        notice("");
+        startSync();
+        $("hd").focus({ preventScroll: true });
       }
-      window.setInterval(() => {
-        if (state.status === "draft") document.getElementById("elapsedMetric").textContent = elapsedLabel();
-      }, 1000);
+
+      /* Events */
+      $("nextBtn").addEventListener("click", advance);
+      form.addEventListener("submit", e => { e.preventDefault(); advance(); });
+      $("backBtn").addEventListener("click", () => { markStarted(); showSummary([]); goto(Math.max(0, state.step - 1)); });
+      document.querySelectorAll("#steps button").forEach((btn, i) => btn.addEventListener("click", () => { if (i < state.step) { showSummary([]); goto(i); } }));
+      document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => { showSummary([]); goto(Number(btn.dataset.goto)); }));
+      $("errorSummary").addEventListener("click", e => { const id = e.target.dataset && e.target.dataset.focus; if (id) { $(id).focus(); $(id).scrollIntoView({ block: "center" }); } });
+
+      document.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => {
+        markStarted();
+        const input = $(btn.dataset.edit), editing = input.readOnly;
+        input.readOnly = !editing;
+        btn.textContent = editing ? "Done" : "Edit";
+        btn.setAttribute("aria-label", (editing ? "Finish editing " : "Edit ") + LABELS[btn.dataset.edit].toLowerCase());
+        if (editing) { input.focus(); input.select(); }
+      }));
+
+      $("app").addEventListener("pointerdown", () => markStarted());
+      form.addEventListener("focusin", e => {
+        const id = e.target.id;
+        if (FIELDS.includes(id) && !state.reviewed.includes(id) && state.status === "draft") { state.reviewed.push(id); persist(); renderMetrics(); }
+      });
+      const onEdit = e => {
+        const id = e.target.id;
+        if (!FIELDS.includes(id) || state.status !== "draft") return;
+        markStarted();
+        state.values[id] = CHECKBOXES.includes(id) ? e.target.checked : e.target.value;
+        if (["routeId", "account", "vehicle"].includes(id)) {
+          const changed = e.target.value !== SEED[id];
+          if (changed && !state.corrected.includes(id)) state.corrected.push(id);
+        }
+        clearError(id);
+        persist();
+        $("progressText").textContent = requiredDone() + " of " + FIELDS.length;
+        $("draftNote").textContent = "Draft saved " + new Date(state.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · on this device";
+        renderMetrics();
+      };
+      form.addEventListener("input", onEdit);
+      form.addEventListener("change", onEdit);
+      form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches('input[type="text"]')) { e.preventDefault(); e.target.blur(); } });
+
+      $("retryBtn").addEventListener("click", startSync);
+      $("newBtn").addEventListener("click", () => { state = freshState(state.sim); showSummary([]); notice("Started a new checklist."); persist(); render(); $("h0").focus(); });
+      $("resetBtn").addEventListener("click", () => { clearTimeout(syncTimer); localStorage.removeItem(STORAGE_KEY); state = freshState(); showSummary([]); notice(""); render(); });
+      $("simOffline").addEventListener("change", e => {
+        state.sim.offline = e.target.checked; persist();
+        if (!state.sim.offline && state.status === "queued") { notice("Back online. Syncing your checklist."); startSync(); } else render();
+      });
+      $("simFail").addEventListener("change", e => { state.sim.fail = e.target.checked; persist(); });
+
+      load();
+      render();
+      if (state.status === "syncing" || (state.status === "queued" && !state.sim.offline)) startSync();
+      if (!state.savedAt && state.status === "draft") { persist(); render(); }
+      setInterval(() => { if (state.status === "draft") $("mElapsed").textContent = elapsedLabel(); }, 1000);
     })();
   </script>
 </body>
