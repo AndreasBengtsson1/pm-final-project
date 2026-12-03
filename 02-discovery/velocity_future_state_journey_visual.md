@@ -1,5 +1,7 @@
 # RouteLogic Velocity — Future-State Driver Journey
 
+> **Status: parked.** Not this quarter's bet and not funded. This quarter's bet is the coordinator compliance checklist; see `coordinator-compliance-journey.md`.
+
 **RouteLogic initiative:** Velocity  
 **How it changes the operating model:** Reduce legacy workflow friction and make RouteLogic a more dependable place to manage route and stop work. This is a future-state concept, not a claim about current capability or a delivery commitment.
 

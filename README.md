@@ -2,7 +2,7 @@
 
 > My final project for Product School's **Product Management** certification. The work covers Modules 1–6 and develops RouteLogic Velocity, with a One-Click Compliance Checklist selected as the focused pilot, followed by an experimentation plan and GTM plan.
 
-This is an **individual project**. The broader product context is RouteLogic Velocity, a driver-focused effort to make essential fleet tasks easier and more dependable. The roadmap also evaluates a distinct coordinator compliance opportunity; the Module 4 PRD narrows that work to the One-Click Compliance Checklist.
+This is an **individual project**. The broader product context is RouteLogic Velocity, a driver-focused effort to make essential fleet tasks easier and more dependable. **This quarter's single bet is coordinator compliance**: the One-Click Compliance Checklist, with the ask limited to a four-week, three-account pilot. Driver reliability is a parked, separate bet; rollout funding is requested only after pilot results.
 
 ---
 
@@ -13,7 +13,7 @@ This is an **individual project**. The broader product context is RouteLogic Vel
 | 1 | **Strategic Discovery Map** (groundwork) | M1 | Complete | `01-product-thinking/strategic-map.md` |
 | 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | Complete | `01-product-thinking/problem-hook.md` |
 | 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | Complete | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | Complete | `02-discovery/competitive-and-journey.md` |
+| 2 | **Competitive Analysis & Journey Map** | M2 | Complete (coordinator journey added; driver journey parked) | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | Complete | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | Complete | `04-roadmap/roadmap-prd-prototype.md` |
 | 4 | **PRD & Prototype Sprint** | M4 | Complete; local prototype available | `04-roadmap/prd-and-prototype.md` |
@@ -24,7 +24,7 @@ This is an **individual project**. The broader product context is RouteLogic Vel
 
 ## The project in one sentence
 
-_RouteLogic Velocity helps frontline fleet teams complete essential work with less friction. The focused Module 4 bet is that a simpler, validated One-Click Compliance Checklist will help coordinators complete compliance checks faster without reducing record quality or manager confidence._
+_RouteLogic Velocity helps frontline fleet teams complete essential work with less friction. This quarter's one bet: a pre-filled, single-flow One-Click Compliance Checklist will help coordinators complete compliance checks at least 50% faster (14.6 to 7.3 minutes or less) without reducing record quality or manager confidence. The ask is a four-week, three-account pilot; results come back before any rollout funding is requested._
 
 ___
 
@@ -47,7 +47,8 @@ pm-final-project/
 │   ├── velocity_future_state_journey.md   ← Driver future-state journey
 │   ├── future-state.html                  ← Visual version of the future-state journey
 │   ├── velocity_future_state_journey_visual.md ← Alternate journey visualization
-│   └── primary-success-factor-notes.md     ← Coordinator checklist success-factor notes
+│   ├── primary-success-factor-notes.md     ← Coordinator checklist success-factor notes
+│   └── coordinator-compliance-journey.md  ← Coordinator journey for this quarter's bet
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
@@ -58,5 +59,6 @@ pm-final-project/
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
 └── 06-launch/
-    └── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    ├── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    └── presentation-outline.md            ← Slide-by-slide outline for the final deck
 ```

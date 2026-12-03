@@ -2,6 +2,8 @@
 
 ## Competitive landscape
 
+> **Scope note:** The quarter's bet is coordinator compliance. The workaround evidence below is driver research; it shows the same behavior RouteLogic must prevent (users leaving the product when a task is slow) but is not coordinator evidence. Coordinator workarounds (spreadsheets, messaging threads) are quantified only as the 31-minute daily baseline and are validated by pre-pilot interviews.
+
 The research names no specific competitor, so none is invented here. The evidence supports three alternatives a RouteLogic customer can choose:
 
 | Alternative | Evidence | Where it beats RouteLogic today | Where RouteLogic can win |
@@ -12,7 +14,16 @@ The research names no specific competitor, so none is invented here. The evidenc
 
 **Positioning takeaway:** RouteLogic does not need to out-feature a leaner competitor. It must make the few high-frequency actions as fast as a focused tool while keeping its reporting depth.
 
-## Responses
+## Responses: this quarter's bet (coordinator compliance)
+- **Role:** Frontline coordinator responsible for compliance checks.
+- **Goal:** Complete required compliance records quickly and accurately before or during route operations.
+- **Friction:** Compliance checks take a median 14.6 minutes against a 3-minute benchmark, and only 48% of coordinators who reach the check finish it (71% complete route assignment).
+- **External tools:** Spreadsheets and messaging threads (hypothesised; to be confirmed by pre-pilot coordinator interviews). Coordinators lose 31 minutes a day to workarounds overall.
+- **Core frustration:** Re-finding and re-entering information RouteLogic already holds, then abandoning or bypassing the check. This is inferred from the baselines, not yet observed.
+- **Evidence:** Measured baselines only (14.6 min, 48%, 2.8/5 Coordinator CSAT vs. 3.9/5 Manager CSAT). No coordinator quotes exist yet; the pilot's week −2 interviews will add them.
+- **Journey map:** [Coordinator compliance journey](./coordinator-compliance-journey.md)
+
+## Responses: parked driver-reliability bet (not funded this quarter)
 - **Role, who are you solving for? (the specific user segment or profile):** Frontline delivery driver
 - **Goal, what is this user ultimately trying to achieve?:** Complete stops and record delivery outcomes quickly while keeping access to an accurate route.
 - **Friction, the main barrier (moment of misery) stopping them from succeeding:** During a shift, essential actions are buried or take too many steps, while the app can crash on Android 12/13 on routes with more than about 40 stops, fail offline, lag on route changes, and silently fail to upload delivery photos. Route recommendations can also miss closures and local access constraints, so drivers lose time and confidence - and fall back to paper, screenshots, calls or texts, and manual route overrides.
