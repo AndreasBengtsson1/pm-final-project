@@ -25,11 +25,12 @@
   - **Won't — checklist-builder administration:** A configurable rules engine would expand the pilot beyond a single validated coordinator workflow.
   - **Won't — AI report generation, mobile driver dashboard, training, and route-optimization work:** These do not directly address the coordinator compliance moment, and scope must stay centered on reducing compliance-check effort without reducing record quality.
 
-- **One thing my PRD makes explicit that a vague brief would have missed:** The reported 14.6-minute and 48% compliance snapshots must be validated for **frontline coordinators**, not attributed to drivers. The feature therefore needs coordinator-specific event tracking and a coordinator baseline. If the 14.6-minute snapshot is confirmed as the baseline, the pilot target is a median completion time of **7.3 minutes or less**, while preserving manager CSAT at or above 3.9/5 and compliance-record completeness.
+- **One thing my PRD makes explicit that a vague brief would have missed:** The 14.6-minute and 48% compliance baselines belong to **frontline coordinators** and must not be attributed to drivers. The feature therefore needs coordinator-specific event tracking. From the 14.6-minute baseline, the pilot target is a median completion time of **7.3 minutes or less**, while preserving manager CSAT at or above 3.9/5 and compliance-record completeness.
 
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** The interactive prototype tests where coordinators lose time, whether pre-filled values are trustworthy, and whether required evidence is clear. It exposes incomplete submissions, draft recovery, and sync failure states rather than showing only a successful happy path. It uses sample data and local browser storage; it has not been tested with coordinators and does not create live records.
 
 - **Prototype file:** [One-Click Compliance Checklist interactive prototype](./one-click-compliance-checklist-prototype.html) _(local HTML prototype; publish the repository before sharing it externally)._
+- **Prototype design notes:** Phone-format, three steps (Confirm, Check, Submit), pre-filled values editable but must be confirmed, inline validation with a focusable error summary, offline queue with sync states (draft, syncing, queued, synced, failed) and retry, autosave on the device. Coordinator usability testing is still required because the available research covers drivers, dispatchers and managers.
 
 ## Product requirements
 
@@ -37,15 +38,15 @@
 Frontline coordinator responsible for completing RouteLogic compliance checks before or during dispatch operations.
 
 ### Moment of misery
-Reported snapshots show compliance checks taking 14.6 minutes and completion at 48%; coordinator roles and event definitions must be validated. Coordinators navigate a time-consuming workflow or use workarounds instead of reliably submitting a complete checklist.
+Compliance checks take 14.6 minutes and completion is 48%. Coordinators navigate a time-consuming workflow or use workarounds instead of reliably submitting a complete checklist.
 
 ### Objective
-If the reported 14.6-minute snapshot is validated as the coordinator-only baseline, reduce median compliance-check completion time to 7.3 minutes or less, without lowering record completeness or manager confidence.
+From the 14.6-minute coordinator baseline, reduce median compliance-check completion time to 7.3 minutes or less, without lowering record completeness or manager confidence.
 
 ### Supporting measures
-- Compliance-check funnel completion, with a validated baseline.
+- Compliance-check funnel completion, from 48% to at least 70%.
 - Coordinator workaround time.
-- Coordinator Compliance CSAT.
+- Coordinator Compliance CSAT, from 2.8/5 to at least 3.5/5.
 - Manager Compliance CSAT (guardrail: remain at or above 3.9/5).
 - Compliance-record completeness (guardrail: no decline).
 

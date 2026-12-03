@@ -51,4 +51,4 @@ This is an **operational continuity** gap—not a route optimization gap. RouteL
 
 ## Scope note
 
-Offline access, crash recovery, timely synchronization, resilient proof-of-delivery uploads, and route-fit capabilities must be in scope to deliver the full journey. They are future-state requirements, not assumed existing functionality.
+Offline access, crash recovery, timely synchronization, resilient proof-of-delivery uploads, and route-fit capabilities must be in scope to deliver the full journey. They are future-state requirements, not assumed existing functionality. They are the long-term vision and dependencies for Velocity, not part of the committed 12-week scope or the checklist pilot (see the strategic map).
